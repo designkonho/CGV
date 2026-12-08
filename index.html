@@ -5,46 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CGV 리디자인</title>
 <style>
-:root{--bg:#fff;--fg:#111;--gray:#242424;--hd:#242424;--ph:#242424;--soft:#242424;--card:#fff;--line:#e3e3e3;--dim:rgba(0,0,0,.6);--red:#FF0001;--ease:cubic-bezier(.22,1,.36,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{
+  --bg:#fff;--fg:#111;--gray:#242424;--hd:#1f1f1f;--ph:#242424;--soft:#242424;--card:#fff;--line:#e3e3e3;--dim:rgba(0,0,0,.6);
+  --red:#FF0001;--purple:#45267a;--teal:#4eb8c7;--btn-radius:999px;--ease:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f2f2f2;--card:#1a1a1a;--line:#333;--dim:rgba(0,0,0,.75)}}
 :root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f2f2f2;--card:#1a1a1a;--line:#333;--dim:rgba(0,0,0,.75)}
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 58px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;transition:background .5s var(--ease),color .5s var(--ease)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease),opacity .35s var(--ease)}
+
+/* 모든 버튼 텍스트 정중앙 정렬 & 동일한 둥글기 통일 */
+button{
+  font:inherit;color:inherit;background:none;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  line-height:1;vertical-align:middle;border-radius:var(--btn-radius);
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease),opacity .35s var(--ease)
+}
 button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 button:disabled{cursor:not-allowed}
 
-/* 상단 헤더 & 메인 레드 스트로크 검색 버튼 */
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;height:58px;background:var(--hd);color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 2px 12px rgba(0,0,0,.28)}
-.logo-btn{display:flex;align-items:center;padding:0;flex:none}
+/* 상단 내비게이션 바 (이미지 1 스타일 + 메인 레드 스트로크 검색 버튼) */
+header{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;height:60px;
+  background:var(--hd);color:#fff;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 clamp(14px,3vw,32px);box-shadow:0 2px 12px rgba(0,0,0,.32)
+}
+.logo-btn{padding:0;flex:none;border-radius:var(--btn-radius)}
 .logo-img{height:28px;display:block}
-.nav-search{flex:1;height:36px;border-radius:999px;border:1.5px solid var(--red);background:transparent;display:flex;align-items:center;justify-content:flex-end;padding:0 14px}
-.nav-search:hover{background:rgba(255,0,1,.1)}
+.logo-fallback{display:none;align-items:center;gap:2px;font-size:24px;font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1}
+.nav-search-wrap{flex:1;display:flex;justify-content:center;padding:0 12px}
+.nav-search{
+  width:100%;max-width:460px;height:38px;border-radius:var(--btn-radius);
+  border:1.5px solid var(--red);background:rgba(0,0,0,.22);
+  justify-content:flex-end;padding:0 16px
+}
+.nav-search:hover{background:rgba(255,0,1,.12)}
 .nav-search:hover svg{transform:scale(1.12)}
-.nav-search svg{width:17px;height:17px;stroke:var(--red);fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
-nav{display:flex;gap:2px;flex:none}
-nav button{padding:6px 10px;font-size:13px;border-radius:6px;white-space:nowrap}
+.nav-search svg{width:17px;height:17px;stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+nav{display:flex;align-items:center;gap:6px;flex:none}
+nav button{height:34px;padding:0 14px;font-size:13px;font-weight:500;white-space:nowrap}
 nav button:hover,nav button.on{background:rgba(255,255,255,.14)}
-nav button.on{color:var(--red)}
+nav button.on{color:var(--red);font-weight:700}
 
-.backbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:0;right:0;height:0;z-index:25}
-.btn-back{position:absolute;left:18px;top:12px;padding:8px 16px;font-size:13px;font-weight:600;border-radius:999px;background:var(--gray);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.backbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 60px);left:0;right:0;height:0;z-index:25}
+.btn-back{position:absolute;left:18px;top:12px;height:36px;padding:0 18px;font-size:13px;font-weight:600;background:var(--gray);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .btn-back:hover{background:var(--red)}
 .hidden{display:none!important}
 .ph{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;color:#fff;padding:8px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .45s var(--ease);z-index:1}
-.ph span.label{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.8);opacity:0;transition:opacity .45s var(--ease);padding:0 4px}
+.ph span.label{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.8);opacity:0;transition:opacity .45s var(--ease);padding:0 4px;line-height:1.3}
 .ph:hover::after,.ph:hover span.label{opacity:1}
 
-section.page{display:none;min-height:calc(100vh - 58px);padding-top:58px}
+section.page{display:none;min-height:calc(100vh - 60px);padding-top:60px}
 section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 @keyframes pageFadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
-/* 히어로 회전 스테이지(대형화) & 빠르고 역동적인 물결 블러 배경 */
-.hero-wrap{position:relative;overflow:hidden;background:#0d0d10}
+/* 히어로 회전 스테이지(길이 확장) & 무비차트·현재 상영작·상영 예정작 탭 */
+.hero-wrap{position:relative;overflow:hidden;background:#0d0d10;padding-top:34px}
 .stage-bg{position:absolute;inset:-160px;background-size:cover;background-position:center;filter:blur(52px) brightness(.46) saturate(1.35);transform:scale(1.38);transition:background-image .9s var(--ease);animation:waveBlur 3.2s ease-in-out infinite;z-index:0;pointer-events:none;will-change:transform}
 .stage-wave{position:absolute;inset:-160px;background:radial-gradient(ellipse at 30% 45%,rgba(255,255,255,.16),transparent 52%),radial-gradient(ellipse at 72% 55%,rgba(255,0,1,.2),transparent 55%);mix-blend-mode:screen;animation:waveShimmer 2.2s ease-in-out infinite alternate;z-index:0;pointer-events:none;will-change:transform,opacity}
 .stage-wave2{position:absolute;inset:-160px;background:conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.06),transparent 35%,rgba(255,0,1,.1) 65%,transparent);filter:blur(32px);animation:waveRipple 2.8s ease-in-out infinite alternate;z-index:0;pointer-events:none;will-change:transform}
@@ -64,32 +85,131 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
   0%{transform:translate3d(5%,-3%,0) scale(1.2) skewY(-3deg)}
   100%{transform:translate3d(-5%,4%,0) scale(1.35) skewY(3deg)}
 }
-.stage{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:80px 16px 36px;min-height:680px;overflow:hidden}
-.stage-track{--s1:clamp(155px,24vw,395px);--s2:calc(var(--s1)*1.82);position:relative;width:100%;height:500px;display:flex;align-items:center;justify-content:center}
-.stage .ph{position:absolute;width:clamp(95px,14vw,224px);aspect-ratio:7/10;font-size:15px;border-radius:14px;opacity:0;pointer-events:none;transform:scale(.8);z-index:1;transition:transform .85s var(--ease),width .85s var(--ease),opacity .85s var(--ease),box-shadow .85s var(--ease)}
-.stage .ph[data-pos="-2"]{transform:translateX(calc(var(--s2)*-1)) scale(.84);opacity:.42;pointer-events:auto}
-.stage .ph[data-pos="-1"]{transform:translateX(calc(var(--s1)*-1)) scale(.95);opacity:.78;pointer-events:auto;z-index:2}
-.stage .ph[data-pos="0"]{width:clamp(155px,22vw,334px);aspect-ratio:256/362;font-size:20px;transform:none;opacity:1;pointer-events:auto;box-shadow:0 22px 56px rgba(0,0,0,.65);z-index:5}
-.stage .ph[data-pos="1"]{transform:translateX(var(--s1)) scale(.95);opacity:.78;pointer-events:auto;z-index:2}
-.stage .ph[data-pos="2"]{transform:translateX(var(--s2)) scale(.84);opacity:.42;pointer-events:auto}
-.ctl{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;padding-bottom:64px;flex-wrap:wrap}
-.ctl button,.pill-btn{padding:11px 22px;border-radius:999px;background:var(--gray);color:#fff;font-size:14px;font-weight:500}
+
+.hero-tabs{position:relative;z-index:3;display:flex;justify-content:center;gap:10px;padding:6px 16px 0;flex-wrap:wrap}
+.hero-tab{
+  height:38px;padding:0 22px;font-size:14px;font-weight:600;color:#d4d4d8;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)
+}
+.hero-tab:hover{background:rgba(255,255,255,.2);color:#fff}
+.hero-tab.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 20px rgba(255,0,1,.38)}
+
+.stage{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:44px 16px 36px;min-height:740px;overflow:hidden}
+.stage-track{
+  --s1:clamp(185px,24vw,395px);
+  --s2:calc(var(--s1)*1.86);
+  --s3:calc(var(--s1)*2.66);
+  position:relative;width:100%;height:560px;display:flex;align-items:center;justify-content:center
+}
+.stage .ph{
+  position:absolute;width:clamp(115px,15vw,244px);aspect-ratio:7/10;font-size:15px;border-radius:14px;
+  opacity:0;pointer-events:none;transform:scale(.76);z-index:1;
+  transition:transform .85s var(--ease),width .85s var(--ease),opacity .85s var(--ease),box-shadow .85s var(--ease)
+}
+.stage .ph[data-pos="-3"]{transform:translateX(calc(var(--s3)*-1)) scale(.74);opacity:.26;pointer-events:auto}
+.stage .ph[data-pos="-2"]{transform:translateX(calc(var(--s2)*-1)) scale(.85);opacity:.54;pointer-events:auto;z-index:2}
+.stage .ph[data-pos="-1"]{transform:translateX(calc(var(--s1)*-1)) scale(.95);opacity:.84;pointer-events:auto;z-index:3}
+.stage .ph[data-pos="0"]{width:clamp(175px,23vw,364px);aspect-ratio:256/362;font-size:20px;transform:none;opacity:1;pointer-events:auto;box-shadow:0 24px 62px rgba(0,0,0,.7);z-index:5}
+.stage .ph[data-pos="1"]{transform:translateX(var(--s1)) scale(.95);opacity:.84;pointer-events:auto;z-index:3}
+.stage .ph[data-pos="2"]{transform:translateX(var(--s2)) scale(.85);opacity:.54;pointer-events:auto;z-index:2}
+.stage .ph[data-pos="3"]{transform:translateX(var(--s3)) scale(.74);opacity:.26;pointer-events:auto}
+.stage-rank{position:absolute;top:12px;left:12px;z-index:3;background:rgba(0,0,0,.76);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+.stage-rank.top{background:var(--red);border-color:var(--red)}
+
+.ctl{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;padding-bottom:68px;flex-wrap:wrap}
+.ctl button,.pill-btn{height:42px;padding:0 24px;background:var(--gray);color:#fff;font-size:14px;font-weight:600}
 .ctl button:hover,.ctl .red,.pill-btn:hover,.pill-btn.on,.pill-btn.go{background:var(--red)}
 
-/* 큐레이션 & 관람객 한줄평/평점 미리보기 */
-.curation-sec{max-width:1100px;margin:0 auto;padding:48px 24px 88px}
+/* 혜택 섹션 (이미지 2 구조 반영 — 큐레이션 상단 배치) */
+.benefit-sec{position:relative;padding:64px 0 0;overflow:hidden}
+.benefit-inner{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.benefit-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.benefit-head h2{margin:0;font-size:26px;font-weight:700;color:var(--fg)}
+.benefit-plus{width:38px;height:38px;padding:0;font-size:22px;font-weight:400;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.benefit-plus:hover{border-color:var(--red);color:var(--red)}
+
+.benefit-grid{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:stretch}
+.benefit-left-col{display:flex;flex-direction:column;gap:24px}
+.benefit-hero-row{display:grid;grid-template-columns:1fr 270px;gap:20px;align-items:center;min-height:230px}
+.benefit-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.benefit-kicker{font-size:15px;font-weight:600;color:var(--fg);opacity:.88}
+.benefit-title{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--fg);white-space:pre-line}
+.benefit-desc{margin:2px 0 8px;font-size:14px;color:#666;line-height:1.6;max-width:34ch}
+.benefit-ctrl-bar{display:flex;align-items:center;gap:12px;width:100%;max-width:310px;margin-top:6px}
+.benefit-prog{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.benefit-prog-fill{position:absolute;left:0;top:0;bottom:0;background:var(--purple);transition:width .4s var(--ease)}
+.benefit-nav-btns{display:flex;align-items:center;gap:4px}
+.benefit-nav-btn{width:26px;height:26px;padding:0;font-size:13px;color:var(--fg);background:transparent}
+.benefit-nav-btn:hover{background:rgba(128,128,128,.15);color:var(--red)}
+.benefit-count{font-size:13px;font-weight:600;color:#666;white-space:nowrap;margin-left:2px}
+
+.benefit-art-stack{position:relative;height:220px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.benefit-art-back{position:absolute;right:6px;top:18px;width:178px;height:178px;border-radius:14px;background:linear-gradient(135deg,#3c1e26,#1f1218);border:1px solid rgba(255,255,255,.16);opacity:.65;transform:translateX(14px) scale(.94);transition:transform .45s var(--ease)}
+.benefit-art-front{
+  position:relative;z-index:2;width:196px;height:196px;border-radius:16px;padding:16px;
+  background:linear-gradient(145deg,#692935 0%,#2b1318 100%);
+  box-shadow:0 16px 34px rgba(0,0,0,.22);border:2px solid #9f4a58;
+  display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+  transition:transform .45s var(--ease)
+}
+.benefit-art-stack:hover .benefit-art-front{transform:translateY(-4px)}
+.benefit-art-frame{flex:1;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle at 50% 40%,rgba(255,215,170,.24),rgba(0,0,0,.45));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+
+/* 하단 보라색 밴드와 겹치는 2개 프로모션 카드 + 우측 대형 세로 카드 */
+.benefit-promo-row{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.promo-card{
+  position:relative;border-radius:14px;padding:24px 22px;min-height:164px;
+  background:linear-gradient(135deg,#5a3399 0%,#3d206e 100%);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 14px 30px rgba(24,10,48,.28);overflow:hidden;cursor:pointer;text-align:left;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)
+}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(24,10,48,.38)}
+.promo-card.compact{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 16px}
+.promo-card small{display:block;font-size:12px;opacity:.85;margin-bottom:6px;font-weight:500}
+.promo-card strong{display:block;font-size:19px;font-weight:800;line-height:1.35}
+.promo-card.compact strong{font-size:15px}
+.promo-gift{width:84px;height:84px;flex:none}
+.promo-card.compact .promo-gift{width:64px;height:64px;margin-top:6px}
+
+.benefit-tall-card{
+  border-radius:14px;padding:28px 24px;
+  background:linear-gradient(165deg,#2a2638 0%,#181622 55%,#FF0001 180%);
+  border:1px solid rgba(255,255,255,.12);color:#fff;
+  box-shadow:0 16px 36px rgba(0,0,0,.24);
+  display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+  transition:transform .35s var(--ease)
+}
+.benefit-tall-card:hover{transform:translateY(-4px)}
+.benefit-tall-badge{display:inline-flex;align-items:center;align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700}
+.benefit-tall-card h3{margin:14px 0 8px;font-size:24px;font-weight:800;line-height:1.3}
+.benefit-tall-card p{margin:0;font-size:13px;color:rgba(255,255,255,.78);line-height:1.6}
+.benefit-tall-graphic{margin:20px 0;padding:18px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between}
+
+/* 이미지 2 하단 딥 퍼플 띠 & 5개 퀵 링크 */
+.benefit-purple-band{background:var(--purple);color:#fff;margin-top:-92px;padding:128px 24px 48px;position:relative;z-index:1}
+.benefit-quick-list{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.benefit-quick-btn{
+  flex-direction:column;gap:12px;padding:12px 8px;color:#fff;background:transparent;border-radius:var(--btn-radius)
+}
+.benefit-quick-btn:hover{transform:translateY(-3px);color:#ffd86b}
+.benefit-quick-btn svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.benefit-quick-btn span{font-size:13px;font-weight:600;letter-spacing:-.01em}
+
+/* 영화를 한층 더 깊게 (기존 큐레이션) & 관람객 한줄평/평점 미리보기 */
+.curation-sec{max-width:1100px;margin:0 auto;padding:64px 24px 88px}
 .curation-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
 .curation-head h2{margin:0;font-size:24px;font-weight:700}
-.curation-head .more-btn{font-size:14px;color:#888}
+.curation-head .more-btn{height:34px;padding:0 14px;font-size:14px;color:#888}
 .curation-head .more-btn:hover{color:var(--red)}
 .curation-body{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}
 .curation-fade{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .curation-fade.switching{opacity:0;transform:translateY(10px)}
 .curation-left{display:flex;flex-direction:column;gap:16px}
 .curation-left .poster-box{width:100%;aspect-ratio:256/362;border-radius:12px;position:relative;box-shadow:0 10px 28px rgba(0,0,0,.18)}
-.badge-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;z-index:3}
+.badge-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:3}
 .curation-left .actions{display:flex;gap:10px}
-.curation-left .actions button{flex:1;padding:12px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.curation-left .actions button{flex:1;height:44px;padding:0 14px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 .curation-left .actions button:hover{background:rgba(128,128,128,.15)}
 .curation-left .actions button.btn-book{background:var(--red);color:#fff;border:none}
 .curation-left .actions button.btn-book:hover{opacity:.9}
@@ -98,7 +218,7 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .curation-info .tag-title{font-size:14px;color:var(--red);font-weight:700}
 .curation-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .curation-info h3{margin:0;font-size:28px;font-weight:700}
-.rating-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,0,1,.1);color:var(--red);font-size:13px;font-weight:700}
+.rating-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(255,0,1,.1);color:var(--red);font-size:13px;font-weight:700}
 .curation-info .sub-text{font-size:14px;color:#888}
 .curation-info .lead-text{font-size:16px;font-weight:600;color:var(--fg);margin:4px 0 0;line-height:1.6}
 .curation-info .desc-text{font-size:14px;color:#777;line-height:1.75;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -126,7 +246,7 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .rev-card-top .stars{color:var(--red);font-weight:700;font-size:13px}
 .rev-card p{margin:0;font-size:14px;line-height:1.55}
 .star-picker{display:flex;gap:8px;margin:14px 0 18px}
-.star-btn{padding:10px 16px;border-radius:999px;background:var(--gray);color:#fff;font-size:14px;font-weight:700}
+.star-btn{height:38px;padding:0 16px;background:var(--gray);color:#fff;font-size:14px;font-weight:700}
 .star-btn.on{background:var(--red)}
 
 .grid{max-width:1100px;margin:0 auto;padding:56px 24px 100px;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,3vw,40px) clamp(10px,2.5vw,32px);align-items:end}
@@ -137,40 +257,55 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .grid.feat{padding-top:90px}
 .h{max-width:1100px;margin:0 auto;padding:64px 24px 0;font-size:22px;font-weight:700}
 
-/* 홈 특별관 소개 스테이지 */
-.th{background:#000;color:#fff;min-height:94vh;padding:96px 0 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;overflow:hidden;position:relative}
-.th .stagebox{position:relative;width:100%;height:min(68vh,620px);display:flex;align-items:center;justify-content:center}
-.th .screen{position:relative;width:var(--w,64%);height:var(--h,100%);background:radial-gradient(circle at 50% 45%,#1d1f26 0%,#0b0b0e 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,4.2vw,48px);z-index:2;border:3px solid #000;outline:1px solid #444;box-shadow:0 24px 80px rgba(0,0,0,.9);transition:width .65s var(--ease),height .65s var(--ease)}
-.th .screen span{font-weight:700;letter-spacing:.1em}
-.wing{position:absolute;top:50%;width:21%;height:92%;background:#0e0e12;outline:1px solid #333;opacity:0;transition:opacity .65s var(--ease)}
-.wing.l{left:0;clip-path:polygon(0 0,100% 16%,100% 84%,0 100%);transform:translateY(-50%)}
-.wing.r{right:0;clip-path:polygon(0 16%,100% 0,100% 100%,0 84%);transform:translateY(-50%)}
-.th.sx .wing{opacity:1}
-.desc{color:#ccc;font-size:16px;text-align:center;min-height:24px;padding:0 16px}
-.more3d{padding:14px 30px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px}
-.more3d:hover{opacity:.9}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px clamp(18px,3.8vw,52px);padding:0 16px 44px}
-.tabs button{font-size:clamp(17px,2.3vw,32px);color:#999;padding:6px 4px;border-bottom:2px solid transparent}
-.tabs button:hover{color:#ddd}
-.tabs button.on{color:#fff;border-color:var(--red)}
+/* 특별관 3D 스테이지 (기본 3D 뷰 · 밝기 개선) */
+.th-3d-sec{background:#0b0d12;color:#fff;padding:76px 0 64px;position:relative}
+.th-3d-in{max-width:1100px;margin:0 auto;padding:0 24px}
+.th-3d-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.th-3d-head h2{margin:0 0 6px;font-size:26px;font-weight:700}
+.th-3d-head .desc{text-align:left;padding:0;margin:0;color:#cbd5e1;font-size:15px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 14px;padding:28px 16px 24px}
+.tabs button{height:44px;padding:0 22px;font-size:clamp(14px,1.7vw,18px);font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.16)}
+.tabs button.on{color:#fff;background:var(--red);border-color:var(--red)}
 
-/* 특별관 3D 상세 & 4DX 모션 체어 배지(그라데이션 제거 · 단색) */
-.tp{background:#000;color:#fff;min-height:calc(100vh - 58px)}
+.tp{background:#0b0d12;color:#fff;min-height:calc(100vh - 60px)}
 .tp-in{max-width:1100px;margin:0 auto;padding:72px 24px 20px}
 .tp-in h2{margin:0 0 6px;font-size:26px}
 .tp-in .desc{text-align:left;padding:0;margin-bottom:20px}
-.tp .tabs{padding:28px 16px 32px}
-.v3{position:relative;aspect-ratio:16/10;min-height:380px;border-radius:16px;overflow:hidden;background:#030305;border:1px solid #1e1e24}
+.v3{position:relative;aspect-ratio:16/9;min-height:420px;border-radius:16px;overflow:hidden;background:#11141c;border:1px solid #2a3142;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.v3err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px}
-.tip{position:absolute;pointer-events:none;background:#fff;color:#111;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;display:none;white-space:nowrap;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.inb{position:absolute;right:12px;top:56px;border:2px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none;display:none;z-index:3;color:#fff;font-size:11px;box-shadow:0 6px 20px rgba(0,0,0,.65);overflow:hidden}
+.v3err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:14px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#111;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;display:none;white-space:nowrap;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.inb{position:absolute;right:12px;top:58px;border:2px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none;display:none;z-index:3;color:#fff;font-size:11px;box-shadow:0 6px 20px rgba(0,0,0,.65);overflow:hidden}
 .inb span{position:absolute;left:8px;top:6px;background:rgba(0,0,0,.72);padding:3px 10px;border-radius:999px;font-weight:600}
-.vbar{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;z-index:3}
+.vbar{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#fff;background:rgba(15,18,26,.78);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;z-index:3}
 .vbar-acts{display:flex;align-items:center;gap:6px;flex:none}
-.vback{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 20px;border-radius:999px;background:rgba(36,36,36,.92);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14px;font-weight:600;z-index:4;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.vback{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:40px;padding:0 22px;background:rgba(36,36,36,.92);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:600;z-index:4;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 .vback:hover{background:var(--red);border-color:var(--red)}
 .motion-hud{position:absolute;left:50%;top:58px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.03em;z-index:4;box-shadow:none}
+
+/* 하단 공지 & 고객센터 푸터 (이미지 3 구조 반영) */
+.site-footer{background:var(--card);color:var(--fg);border-top:1px solid var(--line)}
+.footer-notice-bar{border-bottom:1px solid var(--line)}
+.footer-notice-in{max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+.fn-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.fn-brand{font-weight:800;flex:none}
+.fn-div{color:var(--line);flex:none}
+.fn-tag{color:#00738a;font-weight:700;flex:none}
+.fn-title{background:transparent;padding:0;font-size:14px;font-weight:500;color:var(--fg);justify-content:flex-start;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn-title:hover{color:var(--red);text-decoration:underline}
+.fn-right{display:flex;align-items:center;gap:12px;flex:none;color:#888;font-size:13px}
+.fn-more{height:30px;padding:0 10px;font-size:13px;color:var(--fg);font-weight:500}
+.fn-more:hover{color:var(--red)}
+
+.footer-support-in{max-width:1100px;margin:0 auto;padding:44px 24px 56px}
+.support-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.support-btn{
+  flex-direction:column;gap:12px;padding:14px 8px;background:transparent;color:var(--fg);border-radius:var(--btn-radius)
+}
+.support-btn:hover{transform:translateY(-3px);color:var(--red)}
+.support-btn svg{width:42px;height:42px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.support-btn span{font-size:13px;font-weight:600;line-height:1.35}
 
 /* 모달 */
 .ov{position:fixed;inset:0;background:var(--dim);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s var(--ease),visibility .4s var(--ease)}
@@ -178,7 +313,8 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .modal{background:var(--card);border-radius:24px;width:min(880px,100%);max-height:90vh;overflow:auto;padding:40px;position:relative;transform:translateY(22px) scale(.985);opacity:0;transition:transform .45s var(--ease),opacity .45s var(--ease)}
 .ov.on .modal{transform:translateY(0) scale(1);opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.x{position:absolute;right:16px;top:12px;font-size:28px;line-height:1;padding:6px 10px}
+.x{position:absolute;right:16px;top:14px;width:38px;height:38px;font-size:26px;padding:0}
+.x:hover{background:rgba(128,128,128,.15);color:var(--red)}
 .top{display:flex;gap:32px}
 .top .ph{width:210px;aspect-ratio:210/297;flex:none;border-radius:8px}
 .info{display:flex;flex-direction:column;flex:1}
@@ -189,11 +325,11 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .cast{display:flex;gap:10px;flex-wrap:wrap}
 .cast-pill{padding:8px 18px;border-radius:999px;background:var(--gray);color:#fff;font-size:13px;font-weight:500}
 .cur-quote{padding:16px 20px;border-left:3px solid var(--red);background:rgba(255,0,1,.06);border-radius:0 12px 12px 0;font-size:15px;font-weight:600;margin:16px 0 0;line-height:1.65}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,32px);background:var(--gray);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);z-index:60;pointer-events:none;border:1px solid #444}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,32px);background:var(--gray);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);z-index:60;pointer-events:none;border:1px solid #444}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 우측 하단 플로팅 원형 장바구니 아이콘 버튼 (매점 전용) */
-.fab-cart{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--gray);color:#fff;display:flex;align-items:center;justify-content:center;z-index:28;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.fab-cart{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;background:var(--gray);color:#fff;z-index:28;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
 .fab-cart:hover{background:var(--red);transform:translateY(-3px) scale(1.04)}
 .fab-cart svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fab-badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
@@ -206,14 +342,14 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .cart-row .c-info b{display:block;font-size:15px;margin-bottom:2px}
 .cart-row .c-info span{font-size:13px;color:#888}
 .qty-box{display:flex;align-items:center;gap:8px}
-.qty-btn{padding:6px 12px;border-radius:999px;background:var(--gray);color:#fff;font-size:13px;font-weight:700}
+.qty-btn{width:30px;height:30px;padding:0;background:var(--gray);color:#fff;font-size:14px;font-weight:700}
 .qty-btn:hover{background:var(--red)}
 .cart-total-box{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--gray);color:#fff;border-radius:16px;margin:20px 0}
 .cart-total-box b{font-size:22px;color:#fff}
 .search-input{width:100%;padding:12px 20px;border-radius:999px;border:1.5px solid var(--red);background:var(--bg);color:var(--fg);font:inherit;font-size:15px;outline:none;margin:12px 0 20px}
 .search-res{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.search-card{display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left}
-.search-card .ph{aspect-ratio:108/152;border-radius:8px}
+.search-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;cursor:pointer;text-align:left;border-radius:12px;padding:4px}
+.search-card .ph{aspect-ratio:108/152;border-radius:8px;width:100%}
 .search-card b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search-card small{font-size:11px;color:#888}
 
@@ -227,11 +363,11 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .bk h3{margin:28px 0 12px;font-size:16px}
 .bk h3:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:10px 16px;border-radius:999px;background:var(--gray);color:#fff;font-size:14px}
+.chip{height:38px;padding:0 18px;background:var(--gray);color:#fff;font-size:14px}
 .chip:hover{background:#3a3a3a}
 .chip.on{background:var(--red)}
 .shows{display:grid;gap:8px}
-.show{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:12px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;text-align:left}
+.show{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:12px;padding:16px 22px;border:1px solid var(--line);border-radius:var(--btn-radius);text-align:left}
 .show b{font-size:20px}
 .show em{font-style:normal;color:#888;font-size:13px}
 .show:hover{border-color:var(--gray)}
@@ -240,32 +376,32 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .scr{width:76%;margin:0 auto 24px;padding:8px;text-align:center;font-size:12px;letter-spacing:.3em;background:var(--gray);color:#fff;border-radius:4px 4px 40px 40px/4px 4px 14px 14px}
 .row{display:flex;gap:4px;justify-content:center;margin-bottom:5px;align-items:center}
 .row i{width:18px;font-style:normal;font-size:11px;color:#888}
-.seat{width:clamp(18px,3.8vw,28px);aspect-ratio:1;border-radius:5px 5px 2px 2px;background:var(--gray);color:#fff;font-size:9px;padding:0}
+.seat{width:clamp(18px,3.8vw,28px);aspect-ratio:1;border-radius:var(--btn-radius);background:var(--gray);color:#fff;font-size:9px;padding:0}
 .seat:hover:not(:disabled){background:#555}
 .seat.gap{margin-right:14px}
 .seat.t{opacity:.15}
 .seat.on{background:var(--red)}
 .legend{display:flex;gap:16px;justify-content:center;margin-top:20px;font-size:12px;color:#888}
-.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--gray)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:999px;margin-right:6px;vertical-align:-2px;background:var(--gray)}
 .legend .a:before{background:var(--red)}
 .legend .t:before{opacity:.15}
 .sum{position:sticky;top:96px;background:var(--gray);color:#fff;border-radius:16px;padding:24px}
 .sum h4{margin:0 0 12px;font-size:20px}
 .sum p{margin:6px 0;color:#ccc;font-size:14px}
 .tot{font-size:26px;font-weight:700;margin:20px 0 16px;color:#fff}
-.cta{width:100%;padding:14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.cta{width:100%;height:48px;padding:0 24px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
 .cta:disabled{background:#555;color:#999}
 .tk{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:12px;background:var(--card)}
 .tk .hd{background:var(--red);color:#fff;padding:20px 24px}
 .tk .hd.store-hd{background:var(--gray)}
 .tk .hd small{opacity:.85}
 .tk .hd h2{margin:4px 0 0;font-size:22px}
-.tk .bd{padding:20px 24px;display:grid;grid-template-columns:90px 1fr;gap:10px 8px;font-size:14px}
+.tk .bd{padding:20px 24px;display:grid;grid-template-columns:90px 1fr;gap:10px 8px;font-size:14px;align-items:center}
 .tk .bd span{color:#888}
 .tk .bd.sep{border-top:2px dashed var(--line)}
 .empty{text-align:center;padding:60px 0;color:#888}
 
-/* 프로필 (1. 로그인 -> 2. 관람 및 이용 내역(한줄평·평점) -> 3. 찜한 영화 -> 4. 화면 테마 설정) */
+/* 프로필 */
 .pf-stack{max-width:860px;margin:0 auto;padding:76px 24px 110px;display:flex;flex-direction:column;gap:40px}
 .pf-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
 .pf-login-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
@@ -279,7 +415,7 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .pf-name{font-size:22px;font-weight:700;margin:0 0 4px}
 .pf-grade{font-size:13px;color:#bbb}
 .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);text-align:center}
-.pf-stats button{display:flex;flex-direction:column;align-items:center;width:100%}
+.pf-stats button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:6px 0}
 .pf-stats button:hover b{color:var(--red)}
 .pf-stats b{display:block;font-size:20px;margin-bottom:4px;transition:color .3s var(--ease)}
 .pf-stats span{font-size:12px;color:#aaa}
@@ -304,23 +440,46 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 .pf-wish-item .ph{aspect-ratio:108/152;border-radius:8px;cursor:pointer}
 .pf-wish-item .w-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-wish-item .w-acts{display:flex;gap:6px}
-.pf-wish-item .w-acts button{flex:1;padding:8px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.pf-wish-item .w-acts button{flex:1;height:34px;padding:0 10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 .pf-wish-item .w-acts button.go{background:var(--red);color:#fff;border:none}
 
-@media(max-width:850px){.curation-body,.pf-login-grid,.pf-hist-list{grid-template-columns:1fr}.curation-sub-grid,.pf-wish,.search-res{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .benefit-grid,.curation-body,.pf-login-grid,.pf-hist-list{grid-template-columns:1fr}
+  .benefit-purple-band{margin-top:24px;padding-top:44px}
+  .support-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:850px){.curation-sub-grid,.pf-wish,.search-res{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.bk{grid-template-columns:1fr}.sum{position:static}}
-@media(max-width:700px){header{padding:0 12px;gap:8px}nav button{padding:5px 7px;font-size:12px}.logo-img{height:24px}.btn-back{left:12px}.top{flex-direction:column}.top .ph{width:60%}.modal{padding:24px}.stage{min-height:540px}.stage-track{height:380px;--s1:145px}.stage .ph[data-pos="-2"],.stage .ph[data-pos="2"]{opacity:0}.seat.gap{margin-right:8px}.show{grid-template-columns:64px 1fr auto}.fab-cart{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:700px){
+  header{padding:0 12px;gap:8px}
+  nav button{padding:0 9px;font-size:12px}
+  .logo-img{height:24px}
+  .btn-back{left:12px}
+  .top{flex-direction:column}
+  .top .ph{width:60%}
+  .modal{padding:24px}
+  .stage{min-height:560px}
+  .stage-track{height:400px;--s1:150px}
+  .stage .ph[data-pos="-3"],.stage .ph[data-pos="-2"],.stage .ph[data-pos="2"],.stage .ph[data-pos="3"]{opacity:0}
+  .benefit-hero-row,.benefit-promo-row{grid-template-columns:1fr}
+  .benefit-quick-list{grid-template-columns:repeat(3,1fr)}
+  .seat.gap{margin-right:8px}
+  .show{grid-template-columns:64px 1fr auto}
+  .fab-cart{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
 <header>
   <button class="logo-btn" onclick="go('home')" aria-label="홈으로">
-    <img class="logo-img" src="img/logo.svg" alt="CGV" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <span style="display:none;font-size:20px;font-weight:700">CGV</span>
+    <img class="logo-img" src="img/logo.svg" alt="CGV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+    <span class="logo-fallback">CGV</span>
   </button>
-  <button class="nav-search" onclick="openSearch()" aria-label="검색">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-  </button>
+  <div class="nav-search-wrap">
+    <button class="nav-search" onclick="openSearch()" aria-label="검색">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+    </button>
+  </div>
   <nav>
     <button data-n="my">내 예매/예약</button>
     <button data-n="store">매점</button>
@@ -330,10 +489,16 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 <div class="backbar"><button class="btn-back hidden" id="btnBack" onclick="goBack()" aria-label="이전 페이지로">‹ 뒤로</button></div>
 
 <section class="page" id="home">
+  <!-- 1. 영화 카드 회전 스테이지 (길이 확장 + 무비차트/현재 상영작/상영 예정작 탭) -->
   <div class="hero-wrap" id="heroWrap">
     <div class="stage-bg" id="stageBg"></div>
     <div class="stage-wave"></div>
     <div class="stage-wave2"></div>
+    <div class="hero-tabs" id="heroTabs">
+      <button class="hero-tab on" data-htab="chart" onclick="setHeroTab('chart')">무비차트</button>
+      <button class="hero-tab" data-htab="now" onclick="setHeroTab('now')">현재 상영작</button>
+      <button class="hero-tab" data-htab="upcoming" onclick="setHeroTab('upcoming')">상영 예정작</button>
+    </div>
     <div class="stage"><div class="stage-track" id="stageTrack"></div></div>
     <div class="ctl">
       <button onclick="manualRot(-1)" aria-label="이전">‹ 이전</button>
@@ -342,11 +507,33 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
       <button onclick="manualRot(1)" aria-label="다음">다음 ›</button>
     </div>
   </div>
+
+  <!-- 2. 혜택 섹션 (이미지 2 구조 — 영화를 한층 더 깊게 섹션 상단에 배치) -->
+  <div class="benefit-sec" id="benefitSec"></div>
+
+  <!-- 3. 영화를 한층 더 깊게 (기존 큐레이션 스테이지) -->
   <div class="curation-sec" id="curationSec">
-    <div class="curation-head"><h2>큐레이션</h2><button class="more-btn" onclick="go('movies')">큐레이션 더보기 +</button></div>
+    <div class="curation-head"><h2>영화를 한층 더 깊게</h2><button class="more-btn" onclick="go('movies')">더보기 +</button></div>
     <div class="curation-body" id="curationBody"></div>
   </div>
-  <div class="th" id="thHome"></div>
+
+  <!-- 4. 특별관 소개 스테이지 (기본 3D 뷰어 표시) -->
+  <div class="th-3d-sec" id="thHome">
+    <div class="th-3d-in">
+      <div class="th-3d-head">
+        <div>
+          <h2>특별관 3D 체험</h2>
+          <p class="desc" id="tpDescHome"></p>
+        </div>
+        <button class="pill-btn go" onclick="bookHall()">이 상영관으로 예매하기</button>
+      </div>
+      <div id="thHomeHost"></div>
+      <div class="tabs" id="homeTabs"></div>
+      <div class="ctl" style="padding-bottom:0">
+        <button class="hidden" id="btn4dxTestHome" onclick="toggle4DXMotion()">4DX 모션 체어 테스트</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="page" id="movies"><div class="h">상영 중인 영화</div><div class="grid feat" id="mg"></div></section>
@@ -355,13 +542,7 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
   <div class="tp"><div class="tp-in">
     <h2>특별관 3D 체험</h2>
     <p class="desc" id="tpDesc"></p>
-    <div class="v3" id="v3">
-      <div class="tip" id="tip"></div>
-      <div class="inb" id="inb"></div>
-      <div class="vbar" id="vbar"></div>
-      <div class="motion-hud hidden" id="motionHud">DX 모션 체어 작동 중</div>
-      <button class="vback hidden" id="vback" onclick="viewOver()">‹ 전체 좌석으로 돌아가기</button>
-    </div>
+    <div id="tpHost"></div>
     <div class="tabs" id="tpTabs"></div>
     <div class="ctl" style="padding-bottom:60px">
       <button class="hidden" id="btn4dxTest" onclick="toggle4DXMotion()">4DX 모션 체어 테스트</button>
@@ -375,7 +556,63 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 <section class="page" id="my"><div class="bk one" id="myList"></div></section>
 <section class="page" id="profile"><div class="pf-stack" id="pfWrap"></div></section>
 
-<!-- 우측 하단 플로팅 원형 장바구니 아이콘 버튼 (매점 페이지에서만 표시) -->
+<!-- 공용 3D 뷰포트 (특별관 3D 기본 표시) -->
+<div class="v3" id="v3">
+  <div class="tip" id="tip"></div>
+  <div class="inb" id="inb"></div>
+  <div class="vbar" id="vbar"></div>
+  <div class="motion-hud hidden" id="motionHud">DX 모션 체어 작동 중</div>
+  <button class="vback hidden" id="vback" onclick="viewOver()">‹ 전체 좌석으로 돌아가기</button>
+</div>
+
+<!-- 하단 공지 & 고객센터 푸터 (이미지 3 구조) -->
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-notice-bar">
+    <div class="footer-notice-in">
+      <div class="fn-left">
+        <span class="fn-brand">CGV</span>
+        <span class="fn-div">|</span>
+        <span class="fn-tag">[공지]</span>
+        <button class="fn-title" onclick="openNoticeModal()">[OK캐쉬백] 2026년 4분기 시스템 정기 점검 안내 (12/9)</button>
+      </div>
+      <div class="fn-right">
+        <span>2026.12.08</span>
+        <span class="fn-div">|</span>
+        <button class="fn-more" onclick="openNoticeModal()">더보기 ›</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-support-in">
+    <div class="support-grid">
+      <button class="support-btn" onclick="openSupportModal('cs')">
+        <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="12" width="4" height="6" rx="2"/><rect x="18" y="12" width="4" height="6" rx="2"/><path d="M18 18v1a3 3 0 0 1-3 3h-3"/></svg>
+        <span>고객센터</span>
+      </button>
+      <button class="support-btn" onclick="openSupportModal('faq')">
+        <svg viewBox="0 0 24 24"><path d="M4 5h10v7H8l-4 3V5z"/><path d="M14 9h6v7l-3-2h-4v-2"/><path d="M8.5 7.5a1.5 1.5 0 0 1 1.5 1.5c0 1-1.5 1.2-1.5 2"/><circle cx="8.5" cy="10.8" r=".3"/></svg>
+        <span>자주 묻는 질문</span>
+      </button>
+      <button class="support-btn" onclick="openSupportModal('qna')">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4z"/><circle cx="12" cy="8.5" r="2"/><path d="M8.5 14a3.5 3.5 0 0 1 7 0"/></svg>
+        <span>1:1 문의</span>
+      </button>
+      <button class="support-btn" onclick="openSupportModal('group')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="2.5"/><circle cx="6.5" cy="9" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><path d="M3 18a3.5 3.5 0 0 1 5-3.1"/><path d="M21 18a3.5 3.5 0 0 0-5-3.1"/></svg>
+        <span>단체/대관문의</span>
+      </button>
+      <button class="support-btn" onclick="openSupportModal('lost')">
+        <svg viewBox="0 0 24 24"><path d="M4 9l8-4 8 4v9l-8 4-8-4V9z"/><path d="M4 9l8 4 8-4"/><line x1="12" y1="13" x2="12" y2="22"/></svg>
+        <span>분실물 문의/접수</span>
+      </button>
+      <button class="support-btn" onclick="openSupportModal('private')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="9" rx="1"/><line x1="2" y1="14" x2="22" y2="14"/><line x1="7" y1="14" x2="7" y2="19"/><line x1="12" y1="14" x2="12" y2="19"/><line x1="17" y1="14" x2="17" y2="19"/></svg>
+        <span>씨네드쉐프 프라이빗<br>대관예매</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- 우측 하단 플로팅 원형 장바구니 아이콘 버튼 (매점 전용) -->
 <button class="fab-cart hidden" id="fabCart" onclick="openCart()" aria-label="장바구니">
   <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
   <span class="fab-badge hidden" id="fabBadge">0</span>
@@ -387,56 +624,87 @@ section.page.on{display:block;animation:pageFadeIn .75s var(--ease) forwards}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const movies=[
-{id:0,t:"룩백",poster:"img/lookback.jpg",sub:"애니메이션 · 58분",
+{id:0,t:"룩백",poster:"img/lookback.jpg",sub:"애니메이션 · 58분",status:"now",rank:2,
  d:"학교 신문에서 네컷 만화를 그리는 자신만만한 소녀 '후지노'와 방 안에 틀어박힌 외톨이 '쿄모토'. 만화가 세상의 전부였던 시절, 두 소녀의 눈부신 사계절이 채워지기 시작한다.",
  curTag:"#필름소사이어티 · 창작자의 초상",
  curHead:"그리는 행위 자체가 서로의 세계가 된 두 소녀의 눈부신 사계절",
  curText:"후지모토 타츠키 원작의 단편이 스크린의 호흡을 얻어 더욱 짙은 여운을 남깁니다. 방 안의 쿄모토와 책상 앞의 후지노, 서로 다른 고독을 품은 두 소녀가 네 컷 만화라는 작은 프레임을 매개로 세상과 연결되는 과정은 창작이라는 행위의 본질을 가장 순수하게 비춥니다.\n\n빗속을 내달리는 후지노의 뒷모습과 스케치북 위로 번지는 연필의 사각거림은 오직 어두운 상영관의 밀도 높은 사운드와 대형 화면에서만 온전히 체감할 수 있는 영화적 순간입니다. 무언가를 끝까지 그려내고 써 내려간 경험이 있는 모든 관객에게 깊은 울림을 건네는 작품입니다."},
-{id:1,t:"최종면접",poster:"img/Final Interview.jpg",sub:"스릴러 · 104분",
+{id:1,t:"최종면접",poster:"img/Final Interview.jpg",sub:"스릴러 · 104분",status:"now",rank:3,
  d:"대기업 입사를 위한 마지막 단계, 밀실에서 펼쳐지는 기이하고 섬뜩한 최종 면접. 합격을 위해 서로를 배신하며 밝혀지는 서늘한 진실.",
  curTag:"#필름소사이어티 · 밀실 심리극",
  curHead:"질문 하나가 인간의 도덕적 경계를 무너뜨리는 104분의 서스펜스",
  curText:"단 하나의 닫힌 공간, 다섯 명의 지원자, 그리고 보이지 않는 면접관. 화려한 액션이나 외부 사건 없이 오직 한정된 공간의 차가운 미장센과 인물들의 미세한 시선 흔들림만으로 극한의 긴장감을 구축한 밀실 심리 스릴러입니다.\n\n면접이 진행될수록 합격을 향한 열망은 생존 본능으로 변질되고, 완벽해 보였던 이력서 뒤편의 균열이 하나씩 드러납니다. 현대 경쟁 사회가 개인에게 요구하는 가면과 윤리적 딜레마를 날카로운 대사와 정교한 편집 리듬으로 해부한 각본의 힘이 압도적입니다."},
-{id:2,t:"오디세이",poster:"img/The Odyssey.jpg",sub:"SF · 135분",
+{id:2,t:"오디세이",poster:"img/The Odyssey.jpg",sub:"SF · 135분",status:"now",rank:1,
  d:"미지의 위성으로 떠나는 사상 최대의 우주 탐사 프로젝트. 신비로운 항로 끝에 기다리고 있는 인류의 원초적 기원과 절망.",
  curTag:"#필름소사이어티 · 사변적 SF",
  curHead:"침묵의 우주 한가운데서 마주한 인류 존재론에 대한 거대한 질문",
  curText:"소모적인 우주 전투 대신 광활한 적막과 압도적인 스케일의 시각적 경이를 택한 정통 사변 SF 대작입니다. 미지의 위성 궤도에 진입하며 마주하는 기하학적 풍경은 인간 지성의 한계와 경외감을 동시에 일깨웁니다.\n\n무중력의 정적을 가르는 극저음 사운드 설계와 명암 대비가 극대화된 화면 연출이 관객을 탐사선 내부의 고립감 속으로 끌어당깁니다. 큰 스크린과 입체 음향 환경에서 감상할 때 진가가 배가되는 시네마틱 경험입니다."},
-{id:3,t:"Heart of the Beast",poster:"img/Heart of the Beast.jpg",sub:"액션 · 112분",
+{id:3,t:"Heart of the Beast",poster:"img/Heart of the Beast.jpg",sub:"액션 · 112분",status:"upcoming",rank:6,
  d:"야수의 심장을 가진 자들의 격렬한 사투. 거대한 음모 속에서 생존하기 위한 주인공의 처절한 반격이 시작된다.",
  curTag:"#필름소사이어티 · 하드보일드 누아르",
  curHead:"거친 숨결과 묵직한 타격감이 살아있는 정통 생존 누아르",
  curText:"과장된 시각효과를 덜어내고 실제 로케이션의 거친 질감과 롱테이크 액션 시퀀스로 승부하는 하드보일드 작품입니다. 벼랑 끝에 몰린 인물이 선택할 수밖에 없는 처절한 생존 본능을 차갑고 절제된 톤의 촬영으로 포착했습니다.\n\n빛과 어둠이 교차하는 밤거리의 추격전과 인물의 내면적 고독을 담아낸 클로즈업이 어우러져, 단순한 장르적 쾌감을 넘어 고전 누아르 특유의 비장미를 완성합니다."},
-{id:4,t:"디거",poster:"img/Digger.jpg",sub:"범죄 · 126분",
+{id:4,t:"디거",poster:"img/Digger.jpg",sub:"범죄 · 126분",status:"now",rank:5,
  d:"땅속 깊은 곳에 숨겨진 보물을 파헤치는 미스터리 탐사원들. 그들이 발굴한 것은 상상을 초월하는 위험한 유물이었다.",
  curTag:"#필름소사이어티 · 미스터리 추적",
  curHead:"땅속 깊은 어둠 속에서 발굴된 것은 유물이 아닌 인간의 욕망이었다",
  curText:"지하 갱도라는 폐쇄적 공간이 주는 물리적 압박감과 점층적으로 고조되는 미스터리가 돋보이는 범죄 스릴러입니다. 흙먼지와 습기로 가득한 지하 세계의 공간감이 스크린 너머까지 생생하게 전달됩니다.\n\n발굴이 깊어질수록 동료 간의 신뢰는 의심으로 바뀌고, 감춰져 있던 각자의 목적이 수면 위로 떠오릅니다. 어둠 속에서 흔들리는 랜턴 불빛처럼 위태로운 인간 심리를 치밀하게 따라갑니다."},
-{id:5,t:"치이카와",poster:"img/Chiikawa.jpg",sub:"애니메이션 · 85분",
+{id:5,t:"치이카와",poster:"img/Chiikawa.jpg",sub:"애니메이션 · 85분",status:"now",rank:4,
  d:"작고 귀여운 치이카와와 친구들의 파란만장한 일상 대모험! 귀여움 뒤에 숨겨진 험난한 노동과 감동의 순간들.",
  curTag:"#필름소사이어티 · 우화적 애니메이션",
  curHead:"작고 연약한 존재들이 서로의 곁을 지키며 건네는 다정한 위로",
  curText:"사랑스러운 작화 이면에 녹록지 않은 현실의 무게와 노동, 그럼에도 포기하지 않는 연대의 가치를 담아낸 극장판 애니메이션입니다. 작은 존재들이 거대한 세계에 맞서 하루를 살아내는 모습이 묘한 페이소스를 자아냅니다.\n\n웃음 뒤에 찾아오는 뭉클한 여운과 친구를 향한 조건 없는 다정함이 세대를 불문하고 따뜻한 공감을 이끌어냅니다."},
-{id:6,t:"집착",poster:"img/Obsession.jpg",sub:"미스터리 · 110분",
+{id:6,t:"집착",poster:"img/Obsession.jpg",sub:"미스터리 · 110분",status:"upcoming",rank:8,
  d:"벗어날 수 없는 굴레와 빗나간 집착. 어둠 속에서 서서히 다가오는 기괴한 그림자의 정체는 무엇인가.",
  curTag:"#필름소사이어티 · 심리 미스터리",
  curHead:"일상의 균열 사이로 스며드는 서늘하고 집요한 시선의 기록",
  curText:"사소한 호기심이 통제 불가능한 집착으로 변모하는 과정을 섬뜩한 심리 묘사로 그려낸 미스터리 작품입니다. 반복되는 일상의 사운드와 기묘하게 어긋난 카메라 구도가 관객의 불안을 서서히 증폭시킵니다.\n\n진실에 가까워질수록 오히려 현실의 감각이 흐려지는 서사 구조가 마지막 순간까지 긴장의 끈을 놓지 못하게 만듭니다."},
-{id:7,t:"인턴",poster:"img/Intern.jpg",sub:"드라마 · 121분",
+{id:7,t:"인턴",poster:"img/Intern.jpg",sub:"드라마 · 121분",status:"now",rank:7,
  d:"창업 1년 만에 성공을 거둔 패션 스타트업에 70세 시니어 인턴이 출근하면서 일어나는 가슴 따뜻한 성장 드라마.",
  curTag:"#필름소사이어티 · 세대 공감 드라마",
  curHead:"속도의 시대에 경험과 품격이 건네는 가장 따뜻한 쉼표",
  curText:"빠르게 변하는 디지털 스타트업의 분주한 일상 속에 클래식한 수트 차림의 70세 시니어 인턴이 합류하며 벌어지는 유쾌하고 사려 깊은 휴먼 드라마입니다.\n\n세대를 뛰어넘는 진심 어린 경청과 존중이 어떻게 서로의 삶을 단단하게 지탱해 주는지 보여주며, 바쁜 일상에 지친 관객에게 기분 좋은 온기를 선물합니다."},
-{id:8,t:"부활남",poster:"img/red.jpg",sub:"액션 · 115분",
+{id:8,t:"부활남",poster:"img/red.jpg",sub:"액션 · 115분",status:"upcoming",rank:9,
  d:"죽으면 3일 만에 부활하는 능력을 가진 청년. 거대한 악당 조직에 맞서 싸우는 통쾌하고 화려한 웹툰 원작 액션."},
-{id:9,t:"브루넬로",poster:"img/be.jpg",sub:"드라마 · 108분",
+{id:9,t:"브루넬로",poster:"img/be.jpg",sub:"드라마 · 108분",status:"upcoming",rank:10,
  d:"우아한 선구자의 미학과 철학. 예술과 삶의 경계에서 펼쳐지는 아름답고 깊이 있는 휴먼 스토리."},
-{id:10,t:"요루시카",poster:"img/yorushika.jpg",sub:"공연실황 · 95분",
+{id:10,t:"요루시카",poster:"img/yorushika.jpg",sub:"공연실황 · 95분",status:"now",rank:11,
  d:"감성적인 음악과 환상적인 그래픽 연출이 어우러진 특설 라이브 콘서트 실황 극장판."},
-{id:11,t:"HOPE",poster:"img/HOPE.jpg",sub:"드라마 · 118분",
+{id:11,t:"HOPE",poster:"img/HOPE.jpg",sub:"드라마 · 118분",status:"upcoming",rank:12,
  d:"절망의 끝에서 발견한 작은 희망의 빛. 서로의 아픔을 보듬어주며 다시 일어서는 가족의 이야기."},
-{id:12,t:"라라랜드",poster:"img/LA LA LAND.jpg",sub:"로맨스 · 127분",
+{id:12,t:"라라랜드",poster:"img/LA LA LAND.jpg",sub:"로맨스 · 127분",status:"now",rank:13,
  d:"꿈을 쫓는 청춘들의 열정과 사랑. 재즈 피아니스트 세바스찬과 배우 지망생 미아가 그려내는 아름다운 사계절."}];
+
+/* 혜택 슬라이드 데이터 (이미지 2 구조) */
+const BENEFIT_SLIDES=[
+  {
+    kicker:"CGV 오리지널 슬라이드",
+    title:"ORIGINAL\nSLIDE",
+    desc:"CGV가 제안하는 <완벽한 초대>를 가장 잘 간직하는 방법",
+    artTag:"CGV ORIGINAL SLIDE",
+    artSub:"KEEP THE MOMENT ALIVE",
+    artCode:"NO. 042 · SPECIAL EDITION",
+    detail:"특별관 및 아트하우스 관람 고객에게 선착순 증정되는 CGV 오리지널 필름 슬라이드 굿즈입니다. 빛에 비추면 명장면 프레임이 선명하게 드러납니다."
+  },
+  {
+    kicker:"VIP & SVIP 전용 멤버십 기프트",
+    title:"VIP CINEMA\nPASSPORT",
+    desc:"등급별 무료 관람권부터 매점 콤보 패스까지 한 번에 누리는 프리미엄 혜택",
+    artTag:"CGV VIP LOUNGE",
+    artSub:"2026 MEMBERSHIP PASS",
+    artCode:"VIP · SVIP EXCLUSIVE",
+    detail:"CGV VIP 회원을 위한 전용 패스포트 프로그램입니다. 주중·주말 특별관 할인 쿠폰과 생일 콤보 교환권이 자동 발급됩니다."
+  },
+  {
+    kicker:"4DX · IMAX · SCREENX 얼리버드",
+    title:"SPECIAL HALL\nWEEKEND",
+    desc:"주말 특별관 예매 시 4,000원 즉시 할인 및 오리지널 포스터 증정",
+    artTag:"SPECIAL FORMAT",
+    artSub:"IMAX · 4DX · SCREENX",
+    artCode:"WEEKEND SPECIAL OFFER",
+    detail:"압도적인 스크린과 사운드를 경험하는 특별관 주말 관람 혜택입니다. 예매 결제 단계에서 특별관 전용 할인 쿠폰을 즉시 적용할 수 있습니다."
+  }
+];
 
 /* 다른 관람객 기본 한줄평 & 평점 데이터 */
 const BASE_REVIEWS=[
@@ -474,13 +742,14 @@ const items=[
 
 const fmts={
 laser:["laser","선명한 레이저 영사로 더 깊은 검정과 밝은 화면",{w:"64%",h:"100%"},0xe11d48],
-IMAX:["IMAX","더 크고 높은 화면비로 장면 가득 몰입",{w:"78%",h:"100%"},0x2b7fff],
+IMAX:["IMAX","더 크고 높은 화면비로 장면 가득 몰입",{w:"78%",h:"100%"},0x3b82f6],
 SCREENX:["SCREENX","정면과 좌우 벽면까지 이어지는 270° 화면",{w:"62%",h:"88%"},0x38bdf8],
 "4DX":["4DX","움직이는 모션 체어와 바람·향기 효과",{w:"92%",h:"100%"},0xff2a2a],
 "Dolby Atmos":["Dolby Atmos","머리 위까지 움직이는 입체 사운드",{w:"74%",h:"100%"},0xf59e0b]};
 const TABS=Object.keys(fmts);
 const $=s=>document.querySelector(s);
-let cur=2,fmt="IMAX",tt,curationIdx=0,stageTimer=null,stageHover=false,curTimer=null,curHover=false,curSwitchLock=null;
+let cur=2,heroTab="chart",heroIdx=0,fmt="IMAX",tt,curationIdx=0,stageTimer=null,stageHover=false,curTimer=null,curHover=false,curSwitchLock=null;
+let benefitIdx=0,benefitPaused=false,benefitTimer=null;
 let WISH=[];try{WISH=JSON.parse(localStorage.getItem("cgvWish")||"[]")}catch(e){}
 let CART=[];try{CART=JSON.parse(localStorage.getItem("cgvCart")||"[]")}catch(e){}
 let USER_REVIEWS=[];try{USER_REVIEWS=JSON.parse(localStorage.getItem("cgvReviews")||"[]")}catch(e){}
@@ -511,8 +780,8 @@ function renderReviewsBlock(movieId,returnTo){
   const {avg,count,list}=getMovieRatingSummary(movieId);
   const myTicket=MY.find(x=>x.type!=="store"&&x.movieId===movieId)||MY.find(x=>x.type!=="store"&&x.movie===movies[movieId]?.t);
   const writeBtn=myTicket
-    ?`<button class="pill-btn go" style="padding:7px 16px;font-size:13px" onclick="openReviewModal('${myTicket.no}','${returnTo}')">${USER_REVIEWS.some(r=>r.ticketNo===myTicket.no)?"내 한줄평 수정":"한줄평·평점 작성"}</button>`
-    :`<button class="pill-btn" style="padding:7px 16px;font-size:13px" onclick="startBooking(${movieId})">예매 후 한줄평 작성</button>`;
+    ?`<button class="pill-btn go" style="height:34px;padding:0 16px;font-size:13px" onclick="openReviewModal('${myTicket.no}','${returnTo}')">${USER_REVIEWS.some(r=>r.ticketNo===myTicket.no)?"내 한줄평 수정":"한줄평·평점 작성"}</button>`
+    :`<button class="pill-btn" style="height:34px;padding:0 16px;font-size:13px" onclick="startBooking(${movieId})">예매 후 한줄평 작성</button>`;
 
   return `<div class="rev-sec">
     <div class="rev-sec-head">
@@ -600,22 +869,27 @@ function applyTheme(t){
 }
 applyTheme(THEME);
 
-/* 라우팅 */
+/* 라우팅 (홈에서도 특별관 3D 스테이지가 기본 표시됨) */
+function mount3DViewport(){
+  const v3=$("#v3");if(!v3)return;
+  const host=page()==="theater"?$("#tpHost"):$("#thHomeHost");
+  if(host&&v3.parentElement!==host)host.appendChild(v3);
+}
 function route(){
   const p=page();
   document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id===p));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===p));
   $("#btnBack").classList.toggle("hidden",p==="home");
-  if(p!=="theater")T.motionTest=false;
+  if(p!=="theater"&&p!=="home")T.motionTest=false;
   closeM();scrollTo({top:0,behavior:"smooth"});
   if(p==="booking")renderBooking();
   if(p==="my")renderMy();
-  if(p==="theater")open3D();
+  if(p==="home"||p==="theater"){mount3DViewport();open3D();}
   if(p==="profile")renderProfile();
   updateCartBtn();
 }
 function goBack(){
-  if(page()==="theater"&&T.mode==="seat"){viewOver();return}
+  if((page()==="theater"||page()==="home")&&T.mode==="seat"){viewOver();return}
   if(page()==="booking"&&B.step>1&&B.step<4){B.step--;renderBooking();scrollTo({top:0,behavior:"smooth"})}
   else if(page()==="booking"&&B.step===4)go("home");
   else if(history.length>1)history.back();else go("home");
@@ -623,28 +897,63 @@ function goBack(){
 addEventListener("hashchange",route);
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.n));
 
-/* 캐러셀 + 중앙 영화 대형 물결 블러 배경 + 2초 자동 회전 */
+/* 히어로 회전 스테이지 (길이 확장 + 무비차트 / 현재 상영작 / 상영 예정작 탭) */
+function getHeroList(){
+  if(heroTab==="chart")return [...movies].sort((a,b)=>a.rank-b.rank);
+  if(heroTab==="now")return movies.filter(m=>m.status==="now");
+  return movies.filter(m=>m.status==="upcoming");
+}
+function setHeroTab(tab){
+  heroTab=tab;
+  heroIdx=0;
+  document.querySelectorAll(".hero-tab").forEach(b=>b.classList.toggle("on",b.dataset.htab===tab));
+  buildStageCards();
+  startStageAuto();
+}
+function buildStageCards(){
+  const tr=$("#stageTrack");if(!tr)return;
+  const list=getHeroList();
+  tr.innerHTML="";
+  list.forEach((m,idx)=>{
+    const b=document.createElement("button");
+    b.className="ph";
+    const badge=heroTab==="chart"
+      ?`<span class="stage-rank${m.rank<=3?" top":""}">NO.${m.rank}</span>`
+      :`<span class="stage-rank${m.status==="now"?" top":""}">${m.status==="now"?"상영중":"개봉예정"}</span>`;
+    b.innerHTML=badge+posterHtml(m.poster,m.t);
+    b.setAttribute("aria-label",m.t);
+    b.dataset.hidx=idx;
+    tr.appendChild(b);
+  });
+  updateStage();
+}
 function initStage(){
-  const tr=$("#stageTrack");tr.innerHTML="";
-  movies.forEach((m,i)=>{const b=document.createElement("button");b.className="ph";b.innerHTML=posterHtml(m.poster,m.t);b.setAttribute("aria-label",m.t);b.dataset.id=i;tr.appendChild(b)});
+  buildStageCards();
   const hw=$("#heroWrap");
   if(hw){
     hw.addEventListener("mouseenter",()=>stageHover=true);
     hw.addEventListener("mouseleave",()=>stageHover=false);
   }
-  updateStage();
   startStageAuto();
 }
 function updateStage(){
+  const list=getHeroList();
+  if(!list.length)return;
+  heroIdx=(heroIdx+list.length)%list.length;
+  const activeMovie=list[heroIdx];
+  cur=activeMovie.id;
   const bg=$("#stageBg");
-  if(bg&&movies[cur])bg.style.backgroundImage=`url("${movies[cur].poster}")`;
+  if(bg&&activeMovie)bg.style.backgroundImage=`url("${activeMovie.poster}")`;
   document.querySelectorAll("#stageTrack .ph").forEach(c=>{
-    const i=+c.dataset.id;let d=i-cur,h=Math.floor(movies.length/2);
-    if(d<-h)d+=movies.length;if(d>h)d-=movies.length;
-    c.dataset.pos=d;c.onclick=()=>d===0?openM(movies[i],"영화"):(cur=i,updateStage(),startStageAuto());
+    const i=+c.dataset.hidx;
+    let d=i-heroIdx,h=Math.floor(list.length/2);
+    if(d<-h)d+=list.length;
+    if(d>h)d-=list.length;
+    c.dataset.pos=d;
+    c.onclick=()=>d===0?openM(list[i],"영화"):(heroIdx=i,updateStage(),startStageAuto());
   });
 }
-function rot(d){cur=(cur+d+movies.length)%movies.length;updateStage()}
+function rot(d){const len=getHeroList().length;heroIdx=(heroIdx+d+len)%len;updateStage()}
 function manualRot(d){rot(d);startStageAuto()}
 function startStageAuto(){
   clearInterval(stageTimer);
@@ -652,21 +961,172 @@ function startStageAuto(){
     if(page()==="home"&&!stageHover&&!$("#ov").classList.contains("on")){
       rot(1);
     }
-  },2000);
+  },2200);
 }
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     if($("#ov").classList.contains("on"))closeM();
-    else if(page()==="theater"&&T.mode==="seat")viewOver();
+    else if((page()==="theater"||page()==="home")&&T.mode==="seat")viewOver();
   }
   if(page()==="home"&&!$("#ov").classList.contains("on")){if(e.key==="ArrowLeft")manualRot(-1);if(e.key==="ArrowRight")manualRot(1)}
 });
 
-/* 큐레이션 (#필름소사이어티 + 관람객 한줄평/평점 실시간 연동) */
+/* 혜택 섹션 (이미지 2 레이아웃 & 인터랙션) */
+function renderBenefitSec(){
+  const el=$("#benefitSec");if(!el)return;
+  const s=BENEFIT_SLIDES[benefitIdx];
+  const pct=Math.round(((benefitIdx+1)/BENEFIT_SLIDES.length)*100);
+  const giftSvg=`<svg class="promo-gift" viewBox="0 0 80 80" fill="none">
+    <rect x="18" y="34" width="44" height="32" rx="6" fill="#c084fc"/>
+    <rect x="14" y="24" width="52" height="12" rx="4" fill="#e9d5ff"/>
+    <rect x="36" y="24" width="8" height="42" fill="#FF0001"/>
+    <path d="M40 24c-6-9-16-8-16-2s10 4 16 2zm0 0c6-9 16-8 16-2s-10 4-16 2z" fill="#fb7185"/>
+    <rect x="8" y="46" width="32" height="18" rx="3" fill="#fff"/>
+    <text x="24" y="54" text-anchor="middle" fill="#3b1d70" font-size="6.5" font-weight="800">CINEMA</text>
+    <text x="24" y="61" text-anchor="middle" fill="#FF0001" font-size="6.5" font-weight="800">TICKET</text>
+  </svg>`;
+
+  el.innerHTML=`
+  <div class="benefit-inner">
+    <div class="benefit-head">
+      <h2>혜택</h2>
+      <button class="benefit-plus" onclick="openBenefitModal(0)" aria-label="혜택 전체보기">+</button>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-left-col">
+        <div class="benefit-hero-row">
+          <div class="benefit-copy">
+            <span class="benefit-kicker">${s.kicker}</span>
+            <h3 class="benefit-title">${s.title}</h3>
+            <p class="benefit-desc">${s.desc}</p>
+            <div class="benefit-ctrl-bar">
+              <div class="benefit-prog"><div class="benefit-prog-fill" style="width:${pct}%"></div></div>
+              <div class="benefit-nav-btns">
+                <button class="benefit-nav-btn" onclick="stepBenefit(-1)" aria-label="이전 혜택">‹</button>
+                <button class="benefit-nav-btn" onclick="stepBenefit(1)" aria-label="다음 혜택">›</button>
+                <button class="benefit-nav-btn" onclick="toggleBenefitPause()" aria-label="자동재생 전환">${benefitPaused?"▶":"II"}</button>
+              </div>
+              <span class="benefit-count">${benefitIdx+1} / ${BENEFIT_SLIDES.length}</span>
+            </div>
+          </div>
+          <div class="benefit-art-stack" onclick="openBenefitModal(${benefitIdx})">
+            <div class="benefit-art-back"></div>
+            <div class="benefit-art-front">
+              <div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:.08em;opacity:.85;font-weight:700">
+                <span>${s.artTag}</span><span>CGV</span>
+              </div>
+              <div class="benefit-art-frame">
+                <span style="font-size:11px;letter-spacing:.14em;color:#fcd34d;font-weight:700">${s.artSub}</span>
+                <strong style="font-size:18px;margin-top:6px;letter-spacing:-.02em">${s.title.replace("\n"," ")}</strong>
+              </div>
+              <div style="text-align:center;font-size:9px;letter-spacing:.14em;opacity:.8">${s.artCode}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="benefit-promo-row">
+          <button class="promo-card" onclick="openBenefitModal(1)">
+            <div>
+              <small>CJ ONE X CGV</small>
+              <strong>영화부터 일상까지<br>혜택 한가득!</strong>
+            </div>
+            ${giftSvg}
+          </button>
+          <button class="promo-card compact" onclick="openBenefitModal(2)">
+            <strong>영화부터 일상까지<br>혜택 한가득!</strong>
+            ${giftSvg}
+          </button>
+        </div>
+      </div>
+
+      <div class="benefit-tall-card" onclick="openBenefitModal(1)">
+        <div>
+          <span class="benefit-tall-badge">CGV SPECIAL PASS</span>
+          <h3>2026 연말 시네마<br>멤버십 페스타</h3>
+          <p>영화 예매부터 매점 콤보, 특별관 업그레이드까지 한 번에 누리는 올인원 시즌 혜택</p>
+        </div>
+        <div class="benefit-tall-graphic">
+          <div>
+            <div style="font-size:11px;color:#fca5a5;font-weight:700">MAX BENEFIT</div>
+            <div style="font-size:22px;font-weight:900;margin-top:2px">최대 15,000원 할인</div>
+          </div>
+          <span style="padding:8px 14px;border-radius:999px;background:var(--red);font-size:12px;font-weight:700">받기 ›</span>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.65);display:flex;justify-content:space-between">
+          <span>CGV 전 지점 사용 가능</span>
+          <span>~ 2026.12.31</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="benefit-purple-band">
+    <div class="benefit-quick-list">
+      <button class="benefit-quick-btn" onclick="go('profile')">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+        <span>VIP LOUNGE</span>
+      </button>
+      <button class="benefit-quick-btn" onclick="go('profile')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span>멤버십</span>
+      </button>
+      <button class="benefit-quick-btn" onclick="openBenefitModal(2)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="11" y2="15"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>
+        <span>할인카드안내</span>
+      </button>
+      <button class="benefit-quick-btn" onclick="openBenefitModal(0)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z"/></svg>
+        <span>이벤트</span>
+      </button>
+      <button class="benefit-quick-btn" onclick="go('store')">
+        <svg viewBox="0 0 24 24"><path d="M5 10h10l-1.2 10H6.2L5 10z"/><path d="M4 10a2 2 0 0 1 2-2 2.5 2.5 0 0 1 4-1 2.5 2.5 0 0 1 4 1 2 2 0 0 1 2 2"/><path d="M15 11h5l-1 9h-3"/><path d="M18 11l1.5-4"/></svg>
+        <span>스토어</span>
+      </button>
+    </div>
+  </div>`;
+}
+function stepBenefit(d){
+  benefitIdx=(benefitIdx+d+BENEFIT_SLIDES.length)%BENEFIT_SLIDES.length;
+  renderBenefitSec();
+  startBenefitAuto();
+}
+function toggleBenefitPause(){
+  benefitPaused=!benefitPaused;
+  renderBenefitSec();
+  startBenefitAuto();
+}
+function startBenefitAuto(){
+  clearInterval(benefitTimer);
+  if(benefitPaused)return;
+  benefitTimer=setInterval(()=>{
+    if(page()==="home"&&!$("#ov").classList.contains("on")){
+      benefitIdx=(benefitIdx+1)%BENEFIT_SLIDES.length;
+      renderBenefitSec();
+    }
+  },4200);
+}
+function openBenefitModal(idx=0){
+  const s=BENEFIT_SLIDES[idx]||BENEFIT_SLIDES[0];
+  $("#md").innerHTML=`<button class="x" aria-label="닫기" onclick="closeM()">×</button>
+  <span style="font-size:12px;font-weight:700;color:var(--red)">CGV 멤버십 · 이벤트 혜택</span>
+  <h2 style="margin:6px 0 8px;font-size:26px">${s.title.replace("\n"," ")}</h2>
+  <p style="margin:0 0 18px;color:#888;font-size:14px">${s.kicker}</p>
+  <div class="cur-quote">“${s.desc}”</div>
+  <p class="body">${s.detail}</p>
+  <div class="chips" style="margin-bottom:20px">
+    ${BENEFIT_SLIDES.map((b,i)=>`<button class="chip${i===idx?" on":""}" onclick="openBenefitModal(${i})">${b.title.replace("\n"," ")}</button>`).join("")}
+  </div>
+  <div class="ctl" style="padding:8px 0 0;justify-content:flex-end">
+    <button onclick="toast('혜택 쿠폰이 내 계정에 발급되었어요!')">쿠폰 발급받기</button>
+    <button class="red" onclick="closeM();startBooking(cur)">혜택 적용해 예매하기</button>
+  </div>`;
+  $("#ov").classList.add("on");
+}
+
+/* 영화를 한층 더 깊게 (기존 큐레이션) */
 function buildCurPreviewHtml(movieId){
   const {avg,count,list}=getMovieRatingSummary(movieId);
   const topTwo=list.slice(0,2);
-  return `<div class="cur-rev-head"><span>관람객 한줄평 · <b>★ ${avg}</b> (${count}명 참여)</span><button style="color:var(--red);font-weight:600" onclick="openCurationDetail(${movieId})">전체 한줄평 보기 ›</button></div>
+  return `<div class="cur-rev-head"><span>관람객 한줄평 · <b>★ ${avg}</b> (${count}명 참여)</span><button style="color:var(--red);font-weight:600;height:24px;padding:0 6px" onclick="openCurationDetail(${movieId})">전체 한줄평 보기 ›</button></div>
   ${topTwo.map(r=>`<div class="cur-rev-item"><span class="cur-rev-stars">★ ${r.rating}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${r.author}</b> · ${r.text}</span></div>`).join("")}`;
 }
 function refreshCurationRating(){
@@ -782,25 +1242,28 @@ function toggleCurationWish(id){
   const btn=$("#curWishBtn");if(btn)btn.classList.toggle("on",on);
 }
 
-/* 홈 특별관 소개 */
-function mountHome(){
-  const el=$("#thHome");
-  el.innerHTML=`<div class="stagebox"><div class="wing l"></div>
-  <div class="screen" role="button" tabindex="0" aria-label="특별관 자세히 보기" style="cursor:pointer"><span class="screen-txt"></span></div>
-  <div class="wing r"></div></div>
-  <div class="desc"></div><button class="more3d" onclick="go('theater')">자세히보기 · 3D로 둘러보기 ›</button><div class="tabs"></div>`;
-  const sc=el.querySelector(".screen");sc.onclick=()=>go("theater");sc.onkeydown=e=>{if(e.key==="Enter")go("theater")};
-  [el.querySelector(".tabs"),$("#tpTabs")].forEach(t=>TABS.forEach(k=>{const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>showT(k);t.appendChild(b)}));
+/* 특별관 탭 초기화 (홈에서도 바로 3D 뷰어 표시) */
+function mountSpecialTabs(){
+  [$("#homeTabs"),$("#tpTabs")].forEach(t=>{
+    if(!t)return;
+    t.innerHTML="";
+    TABS.forEach(k=>{
+      const b=document.createElement("button");
+      b.textContent=k;
+      b.dataset.k=k;
+      b.onclick=()=>showT(k);
+      t.appendChild(b);
+    });
+  });
 }
 function showT(k){
-  fmt=k;const f=fmts[k],el=$("#thHome"),s=el.querySelector(".screen");
-  s.style.setProperty("--w",f[2].w);s.style.setProperty("--h",f[2].h);
-  el.querySelector(".screen-txt").textContent=f[0];
-  el.classList.toggle("sx",k==="SCREENX");
-  el.querySelector(".desc").textContent=f[1];$("#tpDesc").textContent=f[0]+" · "+f[1];
+  fmt=k;const f=fmts[k];
+  const txt=f[0]+" · "+f[1];
+  if($("#tpDescHome"))$("#tpDescHome").textContent=txt;
+  if($("#tpDesc"))$("#tpDesc").textContent=txt;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   if(k!=="4DX")T.motionTest=false;
-  if(T.ok&&page()==="theater"){buildHall(fmt);buildSeats(fmt);paint();ui()}
+  if(T.ok&&(page()==="home"||page()==="theater")){buildHall(fmt);buildSeats(fmt);paint();ui()}
 }
 function bookHall(){
   const pickedSeat=T.sel?ROWS[T.sel[0]]+(T.sel[1]+1):null;
@@ -809,6 +1272,37 @@ function bookHall(){
   B.show=targetShow;
   if(pickedSeat&&!isTaken(targetShow,T.sel[0],T.sel[1])){B.seats=[pickedSeat];B.step=2}
   renderBooking();
+}
+
+/* 하단 공지 & 고객센터 모달 (이미지 3) */
+function openNoticeModal(){
+  $("#md").innerHTML=`<button class="x" aria-label="닫기" onclick="closeM()">×</button>
+  <span style="font-size:12px;font-weight:700;color:#00738a">CGV 공지사항</span>
+  <h2 style="margin:6px 0 6px;font-size:22px">[OK캐쉬백] 2026년 4분기 시스템 정기 점검 안내 (12/9)</h2>
+  <p style="margin:0 0 18px;color:#888;font-size:13px">등록일 · 2026.12.08</p>
+  <p class="body">안녕하세요. CGV입니다.\n보다 안정적인 포인트 적립 및 결제 서비스 제공을 위해 OK캐쉬백 시스템 정기 점검이 아래와 같이 진행됩니다.\n\n• 점검 일시: 2026년 12월 9일(수) 02:00 ~ 05:00 (약 3시간)\n• 중단 서비스: OK캐쉬백 포인트 조회, 적립 및 사용 결제\n\n점검 시간 외에는 모든 서비스를 정상 이용하실 수 있습니다. 감사합니다.</p>
+  <div class="ctl" style="padding:8px 0 0;justify-content:flex-end"><button class="red" onclick="closeM()">확인</button></div>`;
+  $("#ov").classList.add("on");
+}
+function openSupportModal(type){
+  const map={
+    cs:{tag:"CUSTOMER CENTER",title:"CGV 고객센터",desc:"상담 운영시간: 평일 09:00 ~ 18:00 (주말 및 공휴일 휴무)\n대표번호: 1544-1122 · 모바일 앱 실시간 챗봇은 24시간 운영됩니다."},
+    faq:{tag:"FAQ",title:"자주 묻는 질문",desc:"Q. 예매 취소는 상영 시작 몇 분 전까지 가능한가요?\nA. 온라인 예매는 상영 시작 20분 전까지 수수료 없이 취소 가능합니다.\n\nQ. 4DX 및 IMAX 예매 시 관람권 적용이 되나요?\nA. 일반 2D 영화관람권 사용 시 차액 결제 후 특별관 예매가 가능합니다."},
+    qna:{tag:"1:1 INQUIRY",title:"1:1 문의하기",desc:"극장 이용, 예매/결제, 멤버십 포인트 관련 궁금한 점을 남겨주시면 담당자가 신속히 답변드립니다."},
+    group:{tag:"GROUP & RENTAL",title:"단체 관람 / 대관 문의",desc:"20인 이상 단체 관람 및 기업 시사회, 특별관(IMAX·4DX·씨네드쉐프) 단독 대관 맞춤 견적을 안내해 드립니다."},
+    lost:{tag:"LOST & FOUND",title:"분실물 문의 / 접수",desc:"상영관 및 로비에서 분실하신 소지품의 극장명, 관람 일시, 좌석 번호를 접수해 주시면 습득 여부를 즉시 확인해 드립니다."},
+    private:{tag:"CINE de CHEF PRIVATE",title:"씨네드쉐프 프라이빗 대관예매",desc:"소중한 사람들과 함께하는 프라이빗 상영관 대관 및 셰프 다이닝 코스 패키지를 예약할 수 있습니다."}
+  };
+  const info=map[type]||map.cs;
+  $("#md").innerHTML=`<button class="x" aria-label="닫기" onclick="closeM()">×</button>
+  <span style="font-size:12px;font-weight:700;color:var(--teal)">${info.tag}</span>
+  <h2 style="margin:6px 0 12px;font-size:24px">${info.title}</h2>
+  <p class="body" style="margin-top:8px">${info.desc}</p>
+  ${(type==="qna"||type==="lost"||type==="group"||type==="private")
+    ?`<input class="search-input" id="supInput" type="text" placeholder="극장명 및 문의 내용을 간단히 입력해 주세요">
+      <div class="ctl" style="padding:8px 0 0;justify-content:flex-end"><button class="red" onclick="toast('접수가 완료되었어요! 빠르게 안내해 드릴게요.');closeM()">접수하기</button></div>`
+    :`<div class="ctl" style="padding:8px 0 0;justify-content:flex-end"><button class="red" onclick="closeM()">닫기</button></div>`}`;
+  $("#ov").classList.add("on");
 }
 
 /* 그리드 */
@@ -1027,12 +1521,12 @@ const ticket=t=>{
   if(t.type==="store"){
     return `<div class="tk"><div class="hd store-hd"><small>${t.branch} · ${t.when}</small><h2>[매점 픽업] ${t.title} · ${t.pickupNo}</h2></div>
     <div class="bd"><span>주문메뉴</span><b>${t.itemsText}</b><span>결제금액</span><b>${won(t.total)}</b><span>수령상태</span><b style="color:${t.pickedUp?"#888":"var(--red)"}">${t.pickedUp?"픽업 완료":"픽업 대기중"}</b></div>
-    <div class="bd sep"><span>주문번호</span><b>${t.no}</b><span>픽업확인</span><b>${t.pickedUp?"수령 완료":`<button class="pill-btn go" style="padding:5px 14px;font-size:12px" onclick="completePickup('${t.no}')">픽업 완료하기</button>`}</b></div></div>`;
+    <div class="bd sep"><span>주문번호</span><b>${t.no}</b><span>픽업확인</span><b>${t.pickedUp?"수령 완료":`<button class="pill-btn go" style="height:30px;padding:0 14px;font-size:12px" onclick="completePickup('${t.no}')">픽업 완료하기</button>`}</b></div></div>`;
   }
   const rev=USER_REVIEWS.find(r=>r.ticketNo===t.no);
   return `<div class="tk"><div class="hd"><small>${t.date} ${t.time}</small><h2>${t.movie}</h2></div>
   <div class="bd"><span>상영관</span><b>${t.hall}관</b><span>좌석</span><b>${t.seats.join(", ")}</b><span>결제금액</span><b>${won(t.total)}</b></div>
-  <div class="bd sep"><span>예매번호</span><b>${t.no}</b><span>한줄평</span><b>${rev?`<span style="color:var(--red)">★ ${rev.rating}</span> ${rev.text} <button class="pill-btn" style="padding:4px 10px;font-size:11px;margin-left:6px" onclick="openReviewModal('${t.no}','my')">수정</button>`:`<button class="pill-btn go" style="padding:5px 14px;font-size:12px" onclick="openReviewModal('${t.no}','my')">한줄평·평점 작성</button>`}</b></div></div>`;
+  <div class="bd sep"><span>예매번호</span><b>${t.no}</b><span>한줄평</span><b>${rev?`<span style="color:var(--red)">★ ${rev.rating}</span> ${rev.text} <button class="pill-btn" style="height:28px;padding:0 12px;font-size:11px;margin-left:6px" onclick="openReviewModal('${t.no}','my')">수정</button>`:`<button class="pill-btn go" style="height:30px;padding:0 14px;font-size:12px" onclick="openReviewModal('${t.no}','my')">한줄평·평점 작성</button>`}</b></div></div>`;
 };
 function showMovieTicketModal(no){
   const t=MY.find(x=>x.no===no);if(!t)return;
@@ -1077,7 +1571,7 @@ function renderMy(){
   $("#myList").innerHTML=`<div class="steps"><div class="on">내 예매/예약 · 매점 픽업</div></div><div>${MY.length?MY.map(ticket).join(""):`<div class="empty">아직 예매 및 매점 주문 내역이 없어요.<div class="ctl" style="padding:20px 0 0"><button class="red" onclick="startBooking(cur)">예매하러 가기</button></div></div>`}</div>`;
 }
 
-/* ---------- 프로필 페이지 (1. 로그인 -> 2. 관람 및 이용 내역(한줄평·평점 작성) -> 3. 찜한 영화 -> 4. 화면 테마 설정) ---------- */
+/* ---------- 프로필 페이지 ---------- */
 function submitLogin(e){
   e.preventDefault();
   const idVal=($("#loginId")?.value||"").trim()||"cgv_member";
@@ -1111,7 +1605,7 @@ function renderProfile(){
             <span class="pf-badge">VIP</span>
             <div><h3 class="pf-name">${USER.name}님</h3><div class="pf-grade">${USER.id} · CJ ONE 멤버십 · 관람 ${movieHistory.length}편</div></div>
           </div>
-          <button class="pill-btn" style="background:rgba(255,255,255,.12);font-size:13px;padding:8px 16px" onclick="logoutUser()">로그아웃</button>
+          <button class="pill-btn" style="background:rgba(255,255,255,.12);font-size:13px;height:36px;padding:0 18px" onclick="logoutUser()">로그아웃</button>
         </div>
         <div class="pf-stats">
           <button onclick="document.getElementById('pfHistorySec')?.scrollIntoView({behavior:'smooth'})"><b>${MY.length}</b><span>관람·이용 내역</span></button>
@@ -1147,7 +1641,7 @@ function renderProfile(){
             <div class="pf-hist-top"><span class="pf-hist-tag snk">매점 픽업 · ${item.pickupNo}</span><small style="color:${item.pickedUp?"#888":"var(--red)"};font-weight:700">${item.pickedUp?"픽업 완료":"픽업 대기"}</small></div>
             <h4>${item.title}</h4>
             <div class="pf-hist-meta">${item.branch} (${item.when})<br>${item.itemsText}</div>
-            <div class="pf-hist-foot"><b>${won(item.total)}</b><button class="pill-btn" style="padding:5px 12px;font-size:12px" onclick="showPickupTicketModal(MY.find(x=>x.no==='${item.no}'))">교환권 보기</button></div>
+            <div class="pf-hist-foot"><b>${won(item.total)}</b><button class="pill-btn" style="height:30px;padding:0 14px;font-size:12px" onclick="showPickupTicketModal(MY.find(x=>x.no==='${item.no}'))">교환권 보기</button></div>
           </div>`;
         }
         const rev=USER_REVIEWS.find(r=>r.ticketNo===item.no);
@@ -1162,8 +1656,8 @@ function renderProfile(){
           <div class="pf-hist-foot">
             <b>${won(item.total)}</b>
             <div class="pf-hist-btns">
-              <button class="pill-btn${rev?"":" go"}" style="padding:5px 12px;font-size:12px" onclick="openReviewModal('${item.no}','profile')">${rev?"평점·한줄평 수정":"평점·한줄평 작성"}</button>
-              <button class="pill-btn" style="padding:5px 12px;font-size:12px" onclick="showMovieTicketModal('${item.no}')">티켓</button>
+              <button class="pill-btn${rev?"":" go"}" style="height:30px;padding:0 14px;font-size:12px" onclick="openReviewModal('${item.no}','profile')">${rev?"평점·한줄평 수정":"평점·한줄평 작성"}</button>
+              <button class="pill-btn" style="height:30px;padding:0 14px;font-size:12px" onclick="showMovieTicketModal('${item.no}')">티켓</button>
             </div>
           </div>
         </div>`;
@@ -1184,7 +1678,7 @@ function renderProfile(){
   $("#pfWrap").innerHTML=`
     ${topAuthHtml}
     <div class="pf-sec" id="pfHistorySec">
-      <h3>관람 및 이용 내역 <button style="font-size:13px;color:var(--red);font-weight:600" onclick="go('my')">전체 내역 관리 ›</button></h3>
+      <h3>관람 및 이용 내역 <button style="font-size:13px;color:var(--red);font-weight:600;height:30px;padding:0 10px" onclick="go('my')">전체 내역 관리 ›</button></h3>
       ${histHtml}
     </div>
     <div class="pf-sec" id="pfWishSec">
@@ -1208,7 +1702,7 @@ function removeWishByKey(key){
   renderProfile();
 }
 
-/* ---------- 특별관 3D 체험 (이미지 없는 스크린 & 어두운 상영관 & 4DX 모션 체어 테스트) ---------- */
+/* ---------- 특별관 3D 체험 (기본 3D 뷰 · 밝기 상향 · 4DX 모션 체어 테스트) ---------- */
 const T={mode:"over",hov:null,last:null,sel:null,yaw:0,pitch:0,motionTest:false};
 const SX=c=>(c-7.5)*.64+(c<4?-.5:c>11?.5:0);
 const SZ=r=>5.0+r*1.2;
@@ -1251,9 +1745,9 @@ function buildSeats(k){
   if(T.seatGroup)T.sc.remove(T.seatGroup);
   const sg=new THREE.Group(),is4DX=k==="4DX",n=NROW*COLS;
   const dm=new THREE.Object3D();
-  const fabricMat=new THREE.MeshStandardMaterial({roughness:.82,metalness:.05});
-  const trimMat=new THREE.MeshStandardMaterial({color:0x111216,roughness:.5,metalness:.3});
-  const metalMat=new THREE.MeshStandardMaterial({color:0x22252b,roughness:.35,metalness:.7});
+  const fabricMat=new THREE.MeshStandardMaterial({roughness:.68,metalness:.08});
+  const trimMat=new THREE.MeshStandardMaterial({color:0x1e222b,roughness:.45,metalness:.3});
+  const metalMat=new THREE.MeshStandardMaterial({color:0x383e4c,roughness:.32,metalness:.65});
 
   const mk=(g,m)=>new THREE.InstancedMesh(g,m,n);
   T.cush=mk(makeMoldedBox(is4DX?.52:.48,.14,.48,.035),fabricMat);
@@ -1268,7 +1762,7 @@ function buildSeats(k){
     T.bolR=mk(makeMoldedBox(.08,.56,.18,.025),trimMat);
     T.foot=mk(new THREE.BoxGeometry(.42,.04,.16),metalMat);
     const podGeo=new THREE.BoxGeometry(2.52,.18,.82);
-    const podMat=new THREE.MeshStandardMaterial({color:0x0e0f12,roughness:.55,metalness:.45});
+    const podMat=new THREE.MeshStandardMaterial({color:0x1c1f28,roughness:.5,metalness:.45});
     const pods=new THREE.InstancedMesh(podGeo,podMat,NROW*4);
     let pi=0;
     for(let r=0;r<NROW;r++){
@@ -1315,9 +1809,11 @@ function buildSeats(k){
 function init3D(){
   const r=new THREE.WebGLRenderer({antialias:true});
   r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure=1.35;
   const sc=new THREE.Scene();
-  sc.background=new THREE.Color(0x020204);
-  sc.fog=new THREE.FogExp2(0x020204,.024);
+  sc.background=new THREE.Color(0x11141c);
+  sc.fog=new THREE.FogExp2(0x11141c,.011);
   T.r=r;T.sc=sc;
   T.cam=new THREE.PerspectiveCamera(54,1.6,.1,70);
   T.icam=new THREE.PerspectiveCamera(64,16/9,.1,70);
@@ -1326,35 +1822,38 @@ function init3D(){
   T.cp=T.OVP.clone();T.ct=T.OVL.clone();
   T.col=new THREE.Color();T.ray=new THREE.Raycaster();T.m=new THREE.Vector2();
 
-  sc.add(new THREE.AmbientLight(0x94a3b8,.16));
-  const scrLight=new THREE.PointLight(0x60a5fa,.68,32);scrLight.position.set(0,5.0,1.8);sc.add(scrLight);
-  const ceilLight=new THREE.PointLight(0xffffff,.16,38);ceilLight.position.set(0,10.5,11);sc.add(ceilLight);
+  /* 상영관 내부 3D 밝기 대폭 상향 */
+  sc.add(new THREE.AmbientLight(0xdbeafe,.85));
+  sc.add(new THREE.HemisphereLight(0xf1f5f9,0x334155,.78));
+  const scrLight=new THREE.PointLight(0x93c5fd,1.45,42);scrLight.position.set(0,5.2,2.2);sc.add(scrLight);
+  const ceilLight1=new THREE.PointLight(0xffffff,1.15,48);ceilLight1.position.set(0,10.5,8.5);sc.add(ceilLight1);
+  const ceilLight2=new THREE.PointLight(0xf8fafc,.95,46);ceilLight2.position.set(0,10.2,15.5);sc.add(ceilLight2);
 
-  const room=new THREE.Mesh(new THREE.BoxGeometry(23,11.5,21),new THREE.MeshStandardMaterial({color:0x07080b,side:THREE.BackSide,roughness:.95}));
+  const room=new THREE.Mesh(new THREE.BoxGeometry(23,11.5,21),new THREE.MeshStandardMaterial({color:0x1e222d,side:THREE.BackSide,roughness:.85}));
   room.position.set(0,5.75,9.5);sc.add(room);
-  const stageFloor=new THREE.Mesh(new THREE.BoxGeometry(22.5,.3,5.5),new THREE.MeshStandardMaterial({color:0x090a0d,roughness:.4,metalness:.2}));
+  const stageFloor=new THREE.Mesh(new THREE.BoxGeometry(22.5,.3,5.5),new THREE.MeshStandardMaterial({color:0x252a37,roughness:.4,metalness:.2}));
   stageFloor.position.set(0,.15,2.2);sc.add(stageFloor);
 
-  const stepMat=new THREE.MeshStandardMaterial({color:0x0d0e12,roughness:.9});
-  const ledMat=new THREE.MeshBasicMaterial({color:0xd95b16});
+  const stepMat=new THREE.MeshStandardMaterial({color:0x2a303e,roughness:.8});
+  const ledMat=new THREE.MeshBasicMaterial({color:0xff7b29});
   for(let i=0;i<NROW;i++){
     const h=SY(i)+.24,z=SZ(i);
     const st=new THREE.Mesh(new THREE.BoxGeometry(21.5,h,1.2),stepMat);
     st.position.set(0,h/2,z);sc.add(st);
     [-2.75,2.75].forEach(ax=>{
-      const led=new THREE.Mesh(new THREE.BoxGeometry(.26,.022,.04),ledMat);
+      const led=new THREE.Mesh(new THREE.BoxGeometry(.28,.026,.04),ledMat);
       led.position.set(ax,h+.01,z-.59);sc.add(led);
     });
   }
 
-  const bafMat=new THREE.MeshStandardMaterial({color:0x0a0b0e,roughness:.95});
+  const bafMat=new THREE.MeshStandardMaterial({color:0x262c3a,roughness:.85});
   for(let z=3;z<=16;z+=2.6){
     const baf=new THREE.Mesh(new THREE.BoxGeometry(20,.35,.22),bafMat);
     baf.position.set(0,11.1,z);sc.add(baf);
   }
-  const booth=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.8),new THREE.MeshBasicMaterial({color:0x93c5fd}));
+  const booth=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.8),new THREE.MeshBasicMaterial({color:0xbfdbfe}));
   booth.position.set(0,8.6,19.9);booth.rotation.y=Math.PI;sc.add(booth);
-  const beam=new THREE.Mesh(new THREE.ConeGeometry(4.5,19.5,24,1,true),new THREE.MeshBasicMaterial({color:0x93c5fd,transparent:true,opacity:.026,side:THREE.DoubleSide,depthWrite:false}));
+  const beam=new THREE.Mesh(new THREE.ConeGeometry(4.5,19.5,24,1,true),new THREE.MeshBasicMaterial({color:0x93c5fd,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false}));
   beam.position.set(0,6.4,10.2);beam.rotation.x=-Math.PI/2-.22;sc.add(beam);
 
   const cv=r.domElement;let dn=null;
@@ -1386,18 +1885,18 @@ function init3D(){
     $("#tip").style.display="none";paint();ui();
   });
   cv.addEventListener("pointerleave",()=>{if(T.hov!=null){T.hov=null;paint()}$("#tip").style.display="none"});
-  addEventListener("resize",()=>{if(page()==="theater")resize()});
+  addEventListener("resize",()=>{if(page()==="home"||page()==="theater")resize()});
   T.ok=true;loop();
 }
 
 function screenTex(k){
   const cv=document.createElement("canvas");cv.width=1024;cv.height=512;const g=cv.getContext("2d");
   const gr=g.createRadialGradient(512,256,40,512,256,560);
-  gr.addColorStop(0,"#1c2230");
-  gr.addColorStop(1,"#090b10");
+  gr.addColorStop(0,"#334155");
+  gr.addColorStop(1,"#182030");
   g.fillStyle=gr;g.fillRect(0,0,1024,512);
-  g.strokeStyle="rgba(255,255,255,.28)";g.lineWidth=3;g.strokeRect(16,16,992,480);
-  g.fillStyle="#f8fafc";g.textAlign="center";g.font="700 84px sans-serif";
+  g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=4;g.strokeRect(16,16,992,480);
+  g.fillStyle="#ffffff";g.textAlign="center";g.font="700 84px sans-serif";
   g.fillText(k,512,282);
   const tx=new THREE.CanvasTexture(cv);
   tx.needsUpdate=true;
@@ -1409,28 +1908,28 @@ function buildHall(k){
   const g=new THREE.Group(),big=k==="IMAX",W=big?16.8:13.4,H=big?7.8:5.8,cy=big?4.9:3.8,tx=screenTex(k);
   const accent=fmts[k][3];
 
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(W+.45,H+.45,.25),new THREE.MeshStandardMaterial({color:0x040406,roughness:.8}));
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(W+.45,H+.45,.25),new THREE.MeshStandardMaterial({color:0x11131a,roughness:.7}));
   frame.position.set(0,cy,-.35);g.add(frame);
   const scr=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:tx}));
   scr.position.set(0,cy,-.2);g.add(scr);
 
-  const panelMat=new THREE.MeshStandardMaterial({color:0x0b0c10,roughness:.9});
+  const panelMat=new THREE.MeshStandardMaterial({color:0x232836,roughness:.8});
   const stripMat=new THREE.MeshBasicMaterial({color:accent});
   [-1,1].forEach(side=>{
     for(let z=3.5;z<=16.5;z+=2.6){
       const pan=new THREE.Mesh(new THREE.BoxGeometry(.28,8.5,1.6),panelMat);
       pan.position.set(side*11.2,5.2,z);g.add(pan);
-      const led=new THREE.Mesh(new THREE.BoxGeometry(.04,7.4,.06),stripMat);
+      const led=new THREE.Mesh(new THREE.BoxGeometry(.05,7.4,.07),stripMat);
       led.position.set(side*11.02,5.2,z+.82);g.add(led);
     }
   });
 
   if(k==="SCREENX")[-1,1].forEach(d=>{
-    const w=new THREE.Mesh(new THREE.PlaneGeometry(6.2,H*.88),new THREE.MeshBasicMaterial({map:tx,color:0x94a3b8,side:THREE.DoubleSide}));
+    const w=new THREE.Mesh(new THREE.PlaneGeometry(6.2,H*.88),new THREE.MeshBasicMaterial({map:tx,color:0xcbd5e1,side:THREE.DoubleSide}));
     w.position.set(d*(W/2+2.6),cy,2.1);w.rotation.y=-d*.52;g.add(w);
   });
   if(k==="Dolby Atmos")for(let i=0;i<18;i++){
-    const sp=new THREE.Mesh(new THREE.BoxGeometry(.38,.22,.38),new THREE.MeshStandardMaterial({color:0x14151a,emissive:0xf59e0b,emissiveIntensity:.25}));
+    const sp=new THREE.Mesh(new THREE.BoxGeometry(.38,.22,.38),new THREE.MeshStandardMaterial({color:0x2a2f3d,emissive:0xf59e0b,emissiveIntensity:.45}));
     sp.position.set((i%2?-1:1)*6.2,10.7,2.0+Math.floor(i/2)*1.8);g.add(sp);
   }
   T.hall=g;T.sc.add(g);T.ty=cy;
@@ -1439,7 +1938,7 @@ function buildHall(k){
 function paint(){
   if(!T.cush)return;
   const si=T.sel?T.sel[0]*COLS+T.sel[1]:-1;
-  const baseHex=fmt==="4DX"?0x2b1e22:0x23262e;
+  const baseHex=fmt==="4DX"?0x562b38:0x424b5e;
   for(let i=0;i<NROW*COLS;i++){
     T.col.setHex(i===si?0xFF0001:T.hov===i?0xff7a7a:baseHex);
     T.cush.setColorAt(i,T.col);
@@ -1452,6 +1951,7 @@ function paint(){
 function resize(){
   const h=$("#v3");if(!T.r||!h)return;
   T.w=h.clientWidth;T.h=h.clientHeight;
+  if(!T.w||!T.h)return;
   T.r.setSize(T.w,T.h,false);
   T.cam.aspect=T.w/T.h;T.cam.updateProjectionMatrix();
   T.iw=Math.round(Math.min(240,T.w*.32));T.ih=Math.round(T.iw*9/16);
@@ -1459,21 +1959,22 @@ function resize(){
 }
 
 function ui(){
-  const v=$("#vbar"),vb=$("#vback"),b4=$("#btn4dxTest"),hud=$("#motionHud");
+  const v=$("#vbar"),vb=$("#vback"),hud=$("#motionHud");
   if(!v||!T.r)return;
   const isSeat=T.mode==="seat"&&T.sel;
   const is4DX=fmt==="4DX";
   T.r.domElement.style.touchAction=isSeat?"none":"pan-y";
   if(vb)vb.classList.toggle("hidden",!isSeat);
   if(hud)hud.classList.toggle("hidden",!(is4DX&&T.motionTest));
-  if(b4){
+  [$("#btn4dxTestHome"),$("#btn4dxTest")].forEach(b4=>{
+    if(!b4)return;
     b4.classList.toggle("hidden",!is4DX);
     b4.classList.toggle("on",T.motionTest);
     b4.textContent=T.motionTest?"4DX 모션 테스트 중지":"4DX 모션 체어 테스트";
-  }
-  const mBtn=is4DX?`<button class="pill-btn${T.motionTest?" on":""}" style="padding:5px 12px;font-size:12px" onclick="toggle4DXMotion()">${T.motionTest?"모션 중지":"모션 테스트"}</button>`:"";
+  });
+  const mBtn=is4DX?`<button class="pill-btn${T.motionTest?" on":""}" style="height:28px;padding:0 12px;font-size:12px" onclick="toggle4DXMotion()">${T.motionTest?"모션 중지":"모션 테스트"}</button>`:"";
   v.innerHTML=isSeat
-    ?`<span>내 시야 · ${ROWS[T.sel[0]]}${T.sel[1]+1} · 드래그로 둘러보기</span><div class="vbar-acts">${mBtn}<button class="pill-btn go" style="padding:5px 14px;font-size:12px" onclick="viewOver()">전체 보기</button></div>`
+    ?`<span>내 시야 · ${ROWS[T.sel[0]]}${T.sel[1]+1} · 드래그로 둘러보기</span><div class="vbar-acts">${mBtn}<button class="pill-btn go" style="height:28px;padding:0 14px;font-size:12px" onclick="viewOver()">전체 보기</button></div>`
     :`<span>좌석에 마우스를 올리면 상단에서 시야를 미리보고, 클릭하면 그 자리로 이동해요</span><div class="vbar-acts">${mBtn}</div>`;
 }
 
@@ -1487,7 +1988,9 @@ function open3D(){
 
 function loop(){
   requestAnimationFrame(loop);
-  const r=T.r;if(!r||page()!=="theater"||!T.w)return;
+  const r=T.r;if(!r||(page()!=="home"&&page()!=="theater"))return;
+  if(!T.w)resize();
+  if(!T.w)return;
   const seatM=T.mode==="seat"&&T.sel,ty=T.ty||3.8;
   const tp=seatM?SEYE(T.sel[0],T.sel[1]).clone():T.OVP.clone();
   const tl=seatM?new THREE.Vector3(T.yaw*11,ty+T.pitch*6,-.2):T.OVL.clone();
@@ -1516,7 +2019,7 @@ function loop(){
 
   const f=seatM?null:(T.hov!=null?T.hov:T.last),b=$("#inb");
   if(f!=null){
-    const sy=T.h-T.ih-56;
+    const sy=T.h-T.ih-58;
     T.icam.position.copy(SEYE(Math.floor(f/COLS),f%COLS));
     T.icam.lookAt(0,ty,-.2);
     r.setScissorTest(true);
@@ -1530,7 +2033,16 @@ function loop(){
 }
 
 /* 초기화 */
-initStage();initCuration();drawGrid($("#mg"),movies,"영화");drawGrid($("#sg"),items,"매점");mountHome();showT(fmt);updateCartBtn();route();
+initStage();
+renderBenefitSec();
+startBenefitAuto();
+initCuration();
+drawGrid($("#mg"),movies,"영화");
+drawGrid($("#sg"),items,"매점");
+mountSpecialTabs();
+showT(fmt);
+updateCartBtn();
+route();
 </script>
 </body>
 </html>
